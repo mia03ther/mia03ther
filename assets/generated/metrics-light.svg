@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="208" viewBox="0 0 480 208" role="img" aria-labelledby="title desc">
 <title id="title">Repository languages for mia03ther</title>
-<desc id="desc">Language byte share across 23 public owned nonfork repositories (20 with language data); profile repository excluded. JavaScript: 40.2%; Python: 31.9%; TypeScript: 17.7%; Vue: 4.9%; HTML: 2.1%; Other: 3.2%</desc>
+<desc id="desc">Language byte share across 26 public owned nonfork repositories (23 with language data); profile repository excluded. JavaScript: 40.1%; Python: 31.9%; TypeScript: 17.6%; Vue: 4.9%; HTML: 2.1%; Other: 3.3%</desc>
 <defs>
 <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.35"/></pattern>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#0f172a" fill-opacity="0.025"/></pattern>
@@ -18,12 +18,12 @@
 <rect x="24" y="42" width="438" height="14" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <defs><clipPath id="langbar"><rect x="26" y="44" width="434" height="10"/></clipPath></defs>
 <g clip-path="url(#langbar)">
-<rect x="26.0000" y="44" width="174.3491" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
-<rect x="200.3491" y="44" width="138.5036" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
-<rect x="338.8527" y="44" width="76.6774" height="10" fill="#b45309" shape-rendering="crispEdges"/>
-<rect x="415.5301" y="44" width="21.3211" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
-<rect x="436.8512" y="44" width="9.1784" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
-<rect x="446.0296" y="44" width="13.9704" height="10" fill="#64748b" shape-rendering="crispEdges"/>
+<rect x="26.0000" y="44" width="174.1499" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
+<rect x="200.1499" y="44" width="138.5317" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
+<rect x="338.6816" y="44" width="76.5765" height="10" fill="#b45309" shape-rendering="crispEdges"/>
+<rect x="415.2581" y="44" width="21.2930" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
+<rect x="436.5512" y="44" width="9.1663" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
+<rect x="445.7175" y="44" width="14.2825" height="10" fill="#64748b" shape-rendering="crispEdges"/>
 <rect x="40" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="54" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="68" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
@@ -58,7 +58,7 @@
 <rect x="24" y="74" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="31" y="81" width="9" height="9" fill="#0077a3" shape-rendering="crispEdges"/>
 <text x="46" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">JavaScript</text>
-<text x="228" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0077a3" text-anchor="end">40.2%</text>
+<text x="228" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0077a3" text-anchor="end">40.1%</text>
 <rect x="249" y="74" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="256" y="81" width="9" height="9" fill="#c81e6e" shape-rendering="crispEdges"/>
 <text x="271" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Python</text>
@@ -66,7 +66,7 @@
 <rect x="24" y="104" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="31" y="111" width="9" height="9" fill="#b45309" shape-rendering="crispEdges"/>
 <text x="46" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">TypeScript</text>
-<text x="228" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="end">17.7%</text>
+<text x="228" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="end">17.6%</text>
 <rect x="249" y="104" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="256" y="111" width="9" height="9" fill="#6d28d9" shape-rendering="crispEdges"/>
 <text x="271" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Vue</text>
@@ -78,9 +78,9 @@
 <rect x="249" y="134" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="256" y="141" width="9" height="9" fill="#64748b" shape-rendering="crispEdges"/>
 <text x="271" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Other</text>
-<text x="453" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b" text-anchor="end">3.2%</text>
+<text x="453" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b" text-anchor="end">3.3%</text>
 <path d="M24 176H462" stroke="#cbd5e1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
-<text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">23 SOURCE REPOS · PROFILE EXCLUDED</text>
+<text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">26 SOURCE REPOS · PROFILE EXCLUDED</text>
 <text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-11-29</text>
 <rect x="7" y="1" width="472" height="206" fill="url(#scan)"/>
 </g>
