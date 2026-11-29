@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="192" viewBox="0 0 860 192" role="img" aria-labelledby="title desc">
+<title id="title">MIA_ETHER Tech Stack Loadout</title>
+<desc id="desc">Cyberpunk pixel tech stack matrix covering languages, AI/Web3 protocols, and runtime infrastructure.</desc>
+<defs>
+<pattern id="sgrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#c5d0ea" stroke-width="1" stroke-opacity="0.16"/></pattern>
+<pattern id="sscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#1b2345" fill-opacity="0.035"/></pattern>
+<clipPath id="sclip"><polygon points="11,1 849,1 859,11 859,181 849,191 11,191 1,181 1,11"/></clipPath>
+</defs>
+<polygon points="11,1 849,1 859,11 859,181 849,191 11,191 1,181 1,11" fill="#f7f9ff" stroke="#1b2345" stroke-width="1.5"/>
+<g clip-path="url(#sclip)">
+<rect width="860" height="192" fill="url(#sgrid)"/>
+<rect width="860" height="28" fill="#ffffff"/>
+<path d="M0 28H860" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="14" y="10" width="8" height="8" fill="#0087a8" shape-rendering="crispEdges"/>
+<text x="28" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="700" fill="#11162b" text-anchor="start" letter-spacing="0.8">LOADOUT.SYS // TECH_STACK_&amp;_PROTOCOLS</text>
+<text x="844" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="600" fill="#4b5778" text-anchor="end" letter-spacing="0.6">MODULES: 15 ACTIVE</text>
+<rect x="16" y="38" width="266" height="140" fill="#ffffff" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="16" y="38" width="266" height="3" fill="#0087a8" shape-rendering="crispEdges"/>
+<text x="28" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#0087a8" text-anchor="start" letter-spacing="0.8">01 // LANGUAGES &amp; WEB</text>
+<path d="M28 67H270" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="28" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Python</text>
+<rect x="224" y="77" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="233" y="77" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="242" y="77" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="251" y="77" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="260" y="77" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<text x="28" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">TypeScript</text>
+<rect x="224" y="97" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="233" y="97" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="242" y="97" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="251" y="97" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="260" y="97" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<text x="28" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Solidity</text>
+<rect x="224" y="117" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="233" y="117" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="242" y="117" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="251" y="117" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="260" y="117" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="28" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">React / Next.js</text>
+<rect x="224" y="137" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="233" y="137" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="242" y="137" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="251" y="137" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="260" y="137" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="28" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Tailwind CSS</text>
+<rect x="224" y="157" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="233" y="157" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="242" y="157" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="251" y="157" width="6" height="9" fill="#0087a8" shape-rendering="crispEdges"/>
+<rect x="260" y="157" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="297" y="38" width="266" height="140" fill="#ffffff" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="297" y="38" width="266" height="3" fill="#d61a6c" shape-rendering="crispEdges"/>
+<text x="309" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#d61a6c" text-anchor="start" letter-spacing="0.8">02 // AI &amp; WEB3 PROTOCOL</text>
+<path d="M309 67H551" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="309" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">AI Agents / LLM</text>
+<rect x="505" y="77" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="514" y="77" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="523" y="77" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="532" y="77" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="541" y="77" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<text x="309" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">MCP Tooling</text>
+<rect x="505" y="97" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="514" y="97" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="523" y="97" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="532" y="97" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="541" y="97" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<text x="309" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">x402 Payments</text>
+<rect x="505" y="117" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="514" y="117" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="523" y="117" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="532" y="117" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="541" y="117" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="309" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">EVM / Reactive</text>
+<rect x="505" y="137" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="514" y="137" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="523" y="137" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="532" y="137" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="541" y="137" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="309" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Onchain Data / ZK</text>
+<rect x="505" y="157" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="514" y="157" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="523" y="157" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="532" y="157" width="6" height="9" fill="#d61a6c" shape-rendering="crispEdges"/>
+<rect x="541" y="157" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="578" y="38" width="266" height="140" fill="#ffffff" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<rect x="578" y="38" width="266" height="3" fill="#b87400" shape-rendering="crispEdges"/>
+<text x="590" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#b87400" text-anchor="start" letter-spacing="0.8">03 // RUNTIME &amp; INFRA</text>
+<path d="M590 67H832" stroke="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="590" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Node.js / CLI</text>
+<rect x="786" y="77" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="795" y="77" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="804" y="77" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="813" y="77" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="822" y="77" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<text x="590" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">GitHub Actions</text>
+<rect x="786" y="97" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="795" y="97" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="804" y="97" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="813" y="97" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="822" y="97" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="590" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">Docker / Linux</text>
+<rect x="786" y="117" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="795" y="117" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="804" y="117" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="813" y="117" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="822" y="117" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="590" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">SQLite / Prisma</text>
+<rect x="786" y="137" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="795" y="137" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="804" y="137" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="813" y="137" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="822" y="137" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<text x="590" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="600" fill="#11162b" text-anchor="start">MkDocs / Pages</text>
+<rect x="786" y="157" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="795" y="157" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="804" y="157" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="813" y="157" width="6" height="9" fill="#b87400" shape-rendering="crispEdges"/>
+<rect x="822" y="157" width="6" height="9" fill="#c5d0ea" shape-rendering="crispEdges"/>
+<rect width="860" height="192" fill="url(#sscan)"/>
+</g>
+<path d="M4,14V4H14 M846,4H856V14 M4,178V188H14 M846,188H856V178" fill="none" stroke="#0087a8" stroke-width="2" shape-rendering="crispEdges"/>
+</svg>

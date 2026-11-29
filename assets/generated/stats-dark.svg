@@ -1,18 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="216" viewBox="0 0 420 216" role="img" aria-labelledby="title desc">
 <title id="title">GitHub statistics for mia03ther</title>
-<desc id="desc">Public repos: 40 (includes forks); Stars (source): 14 (owned nonfork repos); Followers: 42 (GitHub followers); Source repos: 24 (owned nonfork repos)</desc>
-<rect width="400" height="200" rx="14" fill="#10121b"/>
-<rect x="1" y="1" width="398" height="198" rx="13" fill="#171b29" stroke="#2b3044"/>
-<text x="20" y="29" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="18" font-weight="650" fill="#eef0fb" text-anchor="start">GitHub at a glance</text>
-<text x="20" y="57" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#a3abc1" text-anchor="start">Public repos</text>
-<text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="26" font-weight="650" fill="#aaa0ff" text-anchor="start">40</text>
-<text x="212" y="57" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#a3abc1" text-anchor="start">Stars (source)</text>
-<text x="212" y="86" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="26" font-weight="650" fill="#aaa0ff" text-anchor="start">14</text>
-<text x="20" y="116" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#a3abc1" text-anchor="start">Followers</text>
-<text x="20" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="26" font-weight="650" fill="#aaa0ff" text-anchor="start">42</text>
-<text x="212" y="116" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#a3abc1" text-anchor="start">Source repos</text>
-<text x="212" y="145" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="26" font-weight="650" fill="#aaa0ff" text-anchor="start">24</text>
-<path d="M20 158H380" stroke="#2b3044"/>
-<text x="20" y="175" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#a3abc1" text-anchor="start">Public includes forks · source = owned nonforks</text>
-<text x="20" y="190" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#a3abc1" text-anchor="start">GitHub REST API · 2026-11-28 UTC</text>
+<desc id="desc">PUBLIC REPOS: 40 (includes forks); SOURCE STARS: 14 (owned nonfork repos); FOLLOWERS: 42 (GitHub followers); SOURCE REPOS: 24 (owned nonfork repos)</desc>
+<defs>
+<pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#222c4f" stroke-width="1" stroke-opacity="0.14"/></pattern>
+<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000000" fill-opacity="0.22"/></pattern>
+<clipPath id="frame"><polygon points="11,1 409,1 419,11 419,205 409,215 11,215 1,205 1,11"/></clipPath>
+</defs>
+<polygon points="11,1 409,1 419,11 419,205 409,215 11,215 1,205 1,11" fill="#0c1020" stroke="#2d3b6b" stroke-width="1.5"/>
+<g clip-path="url(#frame)">
+<rect width="420" height="216" fill="url(#grid)"/>
+<rect width="420" height="28" fill="#11172d"/>
+<path d="M0 28H420" stroke="#222c4f" shape-rendering="crispEdges"/>
+<rect x="14" y="10" width="8" height="8" fill="#00f5d4" shape-rendering="crispEdges"/>
+<text x="28" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="11" font-weight="700" fill="#eef2ff" text-anchor="start" letter-spacing="0.8">SYS.TELEMETRY // GITHUB_STATS</text>
+<rect x="352" y="10" width="6" height="6" fill="#39ff14" shape-rendering="crispEdges"/>
+<text x="404" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#39ff14" text-anchor="end" letter-spacing="1">LIVE</text>
+<rect x="18" y="40" width="186" height="64" fill="#11172d" stroke="#222c4f" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="18" y="40" width="4" height="64" fill="#00f5d4" shape-rendering="crispEdges"/>
+<rect x="196" y="44" width="4" height="4" fill="#00f5d4" shape-rendering="crispEdges"/>
+<text x="32" y="61" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">PUBLIC REPOS</text>
+<text x="32" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="24" font-weight="700" fill="#00f5d4" text-anchor="start">40</text>
+<rect x="216" y="40" width="186" height="64" fill="#11172d" stroke="#222c4f" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="216" y="40" width="4" height="64" fill="#ffe600" shape-rendering="crispEdges"/>
+<rect x="394" y="44" width="4" height="4" fill="#ffe600" shape-rendering="crispEdges"/>
+<text x="230" y="61" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">SOURCE STARS</text>
+<text x="230" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="24" font-weight="700" fill="#ffe600" text-anchor="start">14</text>
+<rect x="18" y="114" width="186" height="64" fill="#11172d" stroke="#222c4f" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="18" y="114" width="4" height="64" fill="#ff2a85" shape-rendering="crispEdges"/>
+<rect x="196" y="118" width="4" height="4" fill="#ff2a85" shape-rendering="crispEdges"/>
+<text x="32" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">FOLLOWERS</text>
+<text x="32" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="24" font-weight="700" fill="#ff2a85" text-anchor="start">42</text>
+<rect x="216" y="114" width="186" height="64" fill="#11172d" stroke="#222c4f" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="216" y="114" width="4" height="64" fill="#b565ff" shape-rendering="crispEdges"/>
+<rect x="394" y="118" width="4" height="4" fill="#b565ff" shape-rendering="crispEdges"/>
+<text x="230" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">SOURCE REPOS</text>
+<text x="230" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="24" font-weight="700" fill="#b565ff" text-anchor="start">24</text>
+<path d="M16 184H404" stroke="#222c4f" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
+<text x="18" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="500" fill="#8a97ba" text-anchor="start">PUBLIC INCL. FORKS · SOURCE = NONFORKS</text>
+<text x="402" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="600" fill="#8a97ba" text-anchor="end">SYNC 2026-11-29</text>
+<rect width="420" height="216" fill="url(#scan)"/>
+</g>
+<path d="M4,14V4H14 M406,4H416V14 M4,202V212H14 M406,212H416V202" fill="none" stroke="#00f5d4" stroke-width="2" shape-rendering="crispEdges"/>
 </svg>

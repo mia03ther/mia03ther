@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="154" viewBox="0 0 420 154" role="img" aria-labelledby="title desc">
+<title id="title">dafeiyu-wechat</title>
+<desc id="desc">AstrBot + custom WeChat bridge AI companion with vision parsing &amp; scheduled daily posters.</desc>
+<defs>
+<pattern id="pgrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#222c4f" stroke-width="1" stroke-opacity="0.14"/></pattern>
+<pattern id="pscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000000" fill-opacity="0.22"/></pattern>
+<clipPath id="pclip"><polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10"/></clipPath>
+</defs>
+<polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10" fill="#11172d" stroke="#2d3b6b" stroke-width="1.5"/>
+<g clip-path="url(#pclip)">
+<rect width="420" height="154" fill="url(#pgrid)"/>
+<rect width="420" height="26" fill="#0c1020"/>
+<path d="M0 26H420" stroke="#222c4f" shape-rendering="crispEdges"/>
+<rect x="0" y="0" width="4" height="154" fill="#ff2a85" shape-rendering="crispEdges"/>
+<rect x="14" y="9" width="8" height="8" fill="#ff2a85" shape-rendering="crispEdges"/>
+<text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">PRJ_02 // 2026.11 // PY</text>
+<text x="406" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#ff2a85" text-anchor="end" letter-spacing="0.8">REPO -&gt;</text>
+<text x="16" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="15" font-weight="700" fill="#eef2ff" text-anchor="start" letter-spacing="0.2">dafeiyu-wechat</text>
+<path d="M377,36h3v3h-3zM392,36h3v3h-3zM374,39h6v3h-6zM392,39h6v3h-6zM374,42h24v3h-24zM374,45h3v3h-3zM395,45h3v3h-3zM374,48h24v3h-24zM374,51h6v3h-6zM383,51h6v3h-6zM392,51h6v3h-6zM377,54h18v3h-18zM380,57h12v3h-12z" fill="#ff2a85" shape-rendering="crispEdges"/><path d="M377,45h18v3h-18z" fill="#eef2ff" shape-rendering="crispEdges"/>
+<text x="16" y="77" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#8a97ba" text-anchor="start">AstrBot + custom WeChat bridge AI companion</text>
+<text x="16" y="97" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#8a97ba" text-anchor="start">with vision parsing &amp; scheduled daily posters.</text>
+<rect x="16" y="118" width="63" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="47.5" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#ff2a85" text-anchor="middle" letter-spacing="0.6">ASTRBOT</text>
+<rect x="86" y="118" width="56" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="114" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#ff2a85" text-anchor="middle" letter-spacing="0.6">VISION</text>
+<rect x="149" y="118" width="28" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="163" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#ff2a85" text-anchor="middle" letter-spacing="0.6">★1</text>
+<rect width="420" height="154" fill="url(#pscan)"/>
+</g>
+<path d="M4,13V4H13 M407,4H416V13 M4,141V150H13 M407,150H416V141" fill="none" stroke="#ff2a85" stroke-width="2" shape-rendering="crispEdges"/>
+</svg>

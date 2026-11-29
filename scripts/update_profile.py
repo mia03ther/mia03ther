@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate local light/dark profile cards from public GitHub REST data.
+"""Generate Cyberpunk Pixel light/dark profile cards from public GitHub REST data.
 
 Usage: python scripts/update_profile.py [--login mia03ther] [--output-dir assets/generated]
 Optional GITHUB_TOKEN / GH_TOKEN raises the API rate limit. DASHBOARD_TIMESTAMP
@@ -21,17 +21,29 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from cyber_theme import (
+    THEMES,
+    chamfer_points,
+    grid_pattern,
+    mono_text,
+    pixel_brackets,
+    scanline_pattern,
+)
+
 API = "https://api.github.com"
 TIMEOUT = 30
 PAGE_SIZE = 100
 MAX_REPO_PAGES = 100
-THEMES = {
-    "light": dict(bg="#f6f7fb", surface="#ffffff", fg="#20243b", muted="#626b83", line="#e0e4ef", accent="#7165d8"),
-    "dark": dict(bg="#10121b", surface="#171b29", fg="#eef0fb", muted="#a3abc1", line="#2b3044", accent="#aaa0ff"),
-}
-LANGUAGE_COLORS = ["#7165d8", "#4e98be", "#52a391", "#c38a55", "#a877b3", "#8892aa"]
-DARK_LANGUAGE_COLORS = ["#aaa0ff", "#75bce0", "#7bc6b3", "#e3b17e", "#d3a0dc", "#8993ad"]
-FONT = "-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif"
+
+CARD_W = 420
+CARD_H = 216
+
+DARK_LANGUAGE_COLORS = ["#00f5d4", "#ff2a85", "#ffe600", "#b565ff", "#38bdf8", "#8a97ba"]
+LIGHT_LANGUAGE_COLORS = ["#0087a8", "#d61a6c", "#b87400", "#7c3aed", "#0277bd", "#64748b"]
 
 
 def integer(value: object, label: str) -> int:
@@ -41,7 +53,11 @@ def integer(value: object, label: str) -> int:
 
 
 def get_json(path: str, token: str | None) -> object:
-    headers = {"User-Agent": "github-profile-cards", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    headers = {
+        "User-Agent": "github-profile-cards",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
     if token:
         headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(API + path, headers=headers)
@@ -53,7 +69,10 @@ def fetch_repos(login: str, token: str | None, max_pages: int = MAX_REPO_PAGES) 
     """Read every public owned repository; never accept a truncated snapshot."""
     repos, seen = [], set()
     for page in range(1, max_pages + 1):
-        batch = get_json(f"/users/{login}/repos?type=owner&per_page={PAGE_SIZE}&sort=full_name&direction=asc&page={page}", token)
+        batch = get_json(
+            f"/users/{login}/repos?type=owner&per_page={PAGE_SIZE}&sort=full_name&direction=asc&page={page}",
+            token,
+        )
         if not isinstance(batch, list) or len(batch) > PAGE_SIZE:
             raise ValueError("Invalid repository list response")
         for repo in batch:
@@ -107,77 +126,152 @@ def language_rows(totals: Counter) -> list[tuple[str, int]]:
     return rows
 
 
-def label(x: float, y: float, value: object, size: int, fill: str, weight: int = 400, anchor: str = "start") -> str:
-    return f'<text x="{x:g}" y="{y:g}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{escape(str(value))}</text>'
+def hud_document(
+    title: str,
+    description: str,
+    header_tag: str,
+    accent: str,
+    theme: dict[str, str],
+    body: list[str],
+    footer_left: str,
+    date: str,
+) -> str:
+    outer = chamfer_points(1, 1, CARD_W - 2, CARD_H - 2, cut=10)
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-labelledby="title desc">',
+            f"<title id=\"title\">{escape(title)}</title>",
+            f"<desc id=\"desc\">{escape(description)}</desc>",
+            "<defs>",
+            grid_pattern("grid", theme["line"], theme["grid_opacity"], step=18),
+            scanline_pattern("scan", theme["scanline"], theme["scan_opacity"]),
+            f'<clipPath id="frame"><polygon points="{outer}"/></clipPath>',
+            "</defs>",
+            f'<polygon points="{outer}" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.5"/>',
+            '<g clip-path="url(#frame)">',
+            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#grid)"/>',
+            f'<rect width="{CARD_W}" height="28" fill="{theme["panel"]}"/>',
+            f'<path d="M0 28H{CARD_W}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
+            f'<rect x="14" y="10" width="8" height="8" fill="{accent}" shape-rendering="crispEdges"/>',
+            mono_text(28, 18, header_tag, 11, theme["fg"], weight=700, spacing="0.8"),
+            f'<rect x="352" y="10" width="6" height="6" fill="{theme["green"]}" shape-rendering="crispEdges"/>',
+            mono_text(404, 18, "LIVE", 10, theme["green"], weight=700, anchor="end", spacing="1"),
+            *body,
+            f'<path d="M16 184H{CARD_W - 16}" stroke="{theme["line"]}" stroke-dasharray="3 3" shape-rendering="crispEdges"/>',
+            mono_text(18, 202, footer_left, 10, theme["muted"], weight=500),
+            mono_text(CARD_W - 18, 202, f"SYNC {date}", 10, theme["muted"], weight=600, anchor="end"),
+            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#scan)"/>',
+            "</g>",
+            pixel_brackets(CARD_W, CARD_H, accent, span=10, thickness=2, inset=4),
+            "</svg>",
+            "",
+        ]
+    )
 
 
-def document(title: str, description: str, theme: dict, body: list[str]) -> str:
-    return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" aria-labelledby="title desc">',
-        f'<title id="title">{escape(title)}</title>', f'<desc id="desc">{escape(description)}</desc>',
-        f'<rect width="400" height="200" rx="14" fill="{theme["bg"]}"/>',
-        f'<rect x="1" y="1" width="398" height="198" rx="13" fill="{theme["surface"]}" stroke="{theme["line"]}"/>',
-        *body, "</svg>", "",
-    ])
-
-
-def source_note(date: str, theme: dict) -> str:
-    return label(20, 190, f"GitHub REST API · {date} UTC", 11, theme["muted"])
-
-
-def build_stats(login: str, user: dict, repos: list[dict], date: str, theme: dict) -> str:
+def build_stats(login: str, user: dict, repos: list[dict], date: str, theme: dict[str, str]) -> str:
     source = [repo for repo in repos if not repo["fork"]]
-    values = [
-        ("Public repos", integer(user.get("public_repos"), "public repositories"), "includes forks"),
-        ("Stars (source)", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos"),
-        ("Followers", integer(user.get("followers"), "followers"), "GitHub followers"),
-        ("Source repos", len(source), "owned nonfork repos"),
+    metrics = [
+        ("PUBLIC REPOS", integer(user.get("public_repos"), "public repositories"), "includes forks", theme["cyan"]),
+        ("SOURCE STARS", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos", theme["yellow"]),
+        ("FOLLOWERS", integer(user.get("followers"), "followers"), "GitHub followers", theme["magenta"]),
+        ("SOURCE REPOS", len(source), "owned nonfork repos", theme["violet"]),
     ]
-    body = [label(20, 29, "GitHub at a glance", 18, theme["fg"], 650)]
-    for index, (name, value, _) in enumerate(values):
-        x, y = 20 + (index % 2) * 192, 57 + (index // 2) * 59
-        body.extend([label(x, y, name, 14, theme["muted"]), label(x, y+29, f"{value:,}", 26, theme["accent"], 650)])
-    body.extend([
-        f'<path d="M20 158H380" stroke="{theme["line"]}"/>',
-        label(20, 175, "Public includes forks · source = owned nonforks", 11, theme["muted"]),
-        source_note(date, theme),
-    ])
-    description = "; ".join(f"{name}: {value} ({note})" for name, value, note in values)
-    return document(f"GitHub statistics for {login}", description, theme, body)
+    body: list[str] = []
+    panel_w, panel_h = 186, 64
+    for idx, (label_text, value, _, accent) in enumerate(metrics):
+        col, row = idx % 2, idx // 2
+        px = 18 + col * (panel_w + 12)
+        py = 40 + row * (panel_h + 10)
+        body.extend(
+            [
+                f'<rect x="{px}" y="{py}" width="{panel_w}" height="{panel_h}" fill="{theme["panel"]}" stroke="{theme["line"]}" stroke-width="1" shape-rendering="crispEdges"/>',
+                f'<rect x="{px}" y="{py}" width="4" height="{panel_h}" fill="{accent}" shape-rendering="crispEdges"/>',
+                f'<rect x="{px + panel_w - 8}" y="{py + 4}" width="4" height="4" fill="{accent}" shape-rendering="crispEdges"/>',
+                mono_text(px + 14, py + 21, label_text, 10, theme["muted"], weight=700, spacing="0.8"),
+                mono_text(px + 14, py + 50, f"{value:,}", 24, accent, weight=700),
+            ]
+        )
+    description = "; ".join(f"{name}: {val} ({note})" for name, val, note, _ in metrics)
+    return hud_document(
+        title=f"GitHub statistics for {login}",
+        description=description,
+        header_tag="SYS.TELEMETRY // GITHUB_STATS",
+        accent=theme["cyan"],
+        theme=theme,
+        body=body,
+        footer_left="PUBLIC INCL. FORKS · SOURCE = NONFORKS",
+        date=date,
+    )
 
 
-def build_metrics(login: str, totals: Counter, analyzed: int, with_languages: int, date: str, theme: dict, dark: bool) -> str:
+def build_metrics(
+    login: str,
+    totals: Counter,
+    analyzed: int,
+    with_languages: int,
+    date: str,
+    theme: dict[str, str],
+    dark: bool,
+) -> str:
     rows = language_rows(totals)
     total = sum(totals.values())
-    colors = DARK_LANGUAGE_COLORS if dark else LANGUAGE_COLORS
+    colors = DARK_LANGUAGE_COLORS if dark else LIGHT_LANGUAGE_COLORS
+    bar_x, bar_y, bar_w, bar_h = 18, 42, CARD_W - 36, 16
     body = [
-        label(20, 29, "Repository languages", 18, theme["fg"], 650),
-        f'<rect x="20" y="43" width="360" height="12" rx="6" fill="{theme["line"]}"/>',
+        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{theme["panel"]}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
     ]
     if total:
-        body.extend(['<defs><clipPath id="bar"><rect x="20" y="43" width="360" height="12" rx="6"/></clipPath></defs>', '<g clip-path="url(#bar)">'])
-        x = 20.0
+        inner_x, inner_y, inner_w, inner_h = bar_x + 2, bar_y + 2, bar_w - 4, bar_h - 4
+        body.extend(
+            [
+                f'<defs><clipPath id="langbar"><rect x="{inner_x}" y="{inner_y}" width="{inner_w}" height="{inner_h}"/></clipPath></defs>',
+                '<g clip-path="url(#langbar)">',
+            ]
+        )
+        cx = float(inner_x)
         for index, (_, amount) in enumerate(rows):
-            width = amount / total * 360
-            body.append(f'<rect x="{x:.5f}" y="43" width="{width:.5f}" height="12" fill="{colors[index]}"/>')
-            x += width
-        body.append('</g>')
+            seg_w = amount / total * inner_w
+            body.append(
+                f'<rect x="{cx:.4f}" y="{inner_y}" width="{seg_w:.4f}" height="{inner_h}" fill="{colors[index]}" shape-rendering="crispEdges"/>'
+            )
+            cx += seg_w
+        # Pixel tick dividers over the bar for an 8-bit segmented telemetry look.
+        for tick in range(inner_x + 12, inner_x + inner_w, 12):
+            body.append(
+                f'<rect x="{tick}" y="{inner_y}" width="2" height="{inner_h}" fill="{theme["surface"]}" fill-opacity="0.7" shape-rendering="crispEdges"/>'
+            )
+        body.append("</g>")
         for index, (name, amount) in enumerate(rows):
-            x, y = 20 + (index % 2) * 192, 82 + (index // 2) * 29
-            body.extend([
-                f'<circle cx="{x+4}" cy="{y-4}" r="4" fill="{colors[index]}"/>',
-                label(x+15, y, name, 13, theme["fg"]),
-                label(x+168, y, f"{amount / total:.1%}", 13, theme["muted"], anchor="end"),
-            ])
+            col, row = index % 2, index // 2
+            lx = 18 + col * 198
+            ly = 82 + row * 32
+            body.extend(
+                [
+                    f'<rect x="{lx}" y="{ly}" width="186" height="24" fill="{theme["panel"]}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
+                    f'<rect x="{lx + 6}" y="{ly + 7}" width="10" height="10" fill="{colors[index]}" shape-rendering="crispEdges"/>',
+                    mono_text(lx + 22, ly + 16, name, 11, theme["fg"], weight=600),
+                    mono_text(lx + 178, ly + 16, f"{amount / total:.1%}", 11, colors[index], weight=700, anchor="end"),
+                ]
+            )
     else:
-        body.append(label(20, 91, "No language bytes reported.", 14, theme["muted"]))
-    body.extend([
-        f'<path d="M20 158H380" stroke="{theme["line"]}"/>',
-        label(20, 175, f"{analyzed} public source repos · profile excluded · byte share", 11, theme["muted"]),
-        source_note(date, theme),
-    ])
-    description = f"Language byte share across {analyzed} public owned nonfork repositories ({with_languages} with language data); profile repository excluded. " + ("; ".join(f"{name}: {amount / total:.1%}" for name, amount in rows) if total else "No language bytes reported.")
-    return document(f"Repository languages for {login}", description, theme, body)
+        body.append(mono_text(18, 96, "NO LANGUAGE BYTES REPORTED.", 12, theme["muted"]))
+
+    description = (
+        f"Language byte share across {analyzed} public owned nonfork repositories "
+        f"({with_languages} with language data); profile repository excluded. "
+        + ("; ".join(f"{name}: {amount / total:.1%}" for name, amount in rows) if total else "No language bytes reported.")
+    )
+    return hud_document(
+        title=f"Repository languages for {login}",
+        description=description,
+        header_tag="CODE.DNA // LANGUAGE_BYTES",
+        accent=theme["magenta"],
+        theme=theme,
+        body=body,
+        footer_left=f"{analyzed} SOURCE REPOS · PROFILE EXCLUDED",
+        date=date,
+    )
 
 
 def main() -> int:
@@ -188,9 +282,16 @@ def main() -> int:
     if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", args.login):
         parser.error("--login must be a GitHub username")
     login = args.login
-    token = next((os.environ[key].strip() for key in ("GITHUB_TOKEN", "GH_TOKEN") if os.environ.get(key, "").strip()), None)
+    token = next(
+        (os.environ[key].strip() for key in ("GITHUB_TOKEN", "GH_TOKEN") if os.environ.get(key, "").strip()),
+        None,
+    )
     raw_stamp = os.environ.get("DASHBOARD_TIMESTAMP", "").strip()
-    stamp = dt.datetime.fromisoformat(raw_stamp.replace("Z", "+00:00")) if raw_stamp else dt.datetime.now(dt.timezone.utc)
+    stamp = (
+        dt.datetime.fromisoformat(raw_stamp.replace("Z", "+00:00"))
+        if raw_stamp
+        else dt.datetime.now(dt.timezone.utc)
+    )
     if stamp.tzinfo is None:
         raise ValueError("DASHBOARD_TIMESTAMP must include a timezone")
     date = stamp.astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
@@ -229,5 +330,8 @@ if __name__ == "__main__":
         print(f"GitHub API returned HTTP {error.code}; existing cards preserved.", file=sys.stderr)
         raise SystemExit(1)
     except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError, OSError):
-        print("Profile refresh failed; existing cards preserved. Check API access, rate limits, and response shape.", file=sys.stderr)
+        print(
+            "Profile refresh failed; existing cards preserved. Check API access, rate limits, and response shape.",
+            file=sys.stderr,
+        )
         raise SystemExit(1)
