@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate GitHub-native Bento light/dark profile cards from public GitHub REST data.
+"""Generate flush-edge Cyberpunk Pixel light/dark profile cards from public GitHub REST data.
 
 Usage: python scripts/update_profile.py [--login mia03ther] [--output-dir assets/generated]
 Optional GITHUB_TOKEN / GH_TOKEN raises the API rate limit. DASHBOARD_TIMESTAMP
@@ -25,7 +25,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from profile_theme import THEMES, mono_text, sans_text
+from profile_theme import THEMES, grid_pattern, mono_text, pixel_brackets, scanline_pattern
 
 API = "https://api.github.com"
 TIMEOUT = 30
@@ -34,10 +34,10 @@ MAX_REPO_PAGES = 100
 
 OUTER_W = 480
 CARD_W = 474
-CARD_H = 204
+CARD_H = 208
 
-DARK_LANGUAGE_COLORS = ["#a5b4fc", "#7dd3fc", "#3fb950", "#f472b6", "#d29922", "#7d8590"]
-LIGHT_LANGUAGE_COLORS = ["#4f46e5", "#0969da", "#1a7f37", "#bf3989", "#bf8700", "#8c959f"]
+DARK_LANGUAGE_COLORS = ["#00e5ff", "#ff3b9a", "#ffd166", "#b78bfa", "#38bdf8", "#7b88a8"]
+LIGHT_LANGUAGE_COLORS = ["#0077a3", "#c81e6e", "#b45309", "#6d28d9", "#0369a1", "#64748b"]
 
 
 def integer(value: object, label: str) -> int:
@@ -120,11 +120,10 @@ def language_rows(totals: Counter) -> list[tuple[str, int]]:
     return rows
 
 
-def card_document(
+def hud_document(
     title: str,
     description: str,
-    header_label: str,
-    header_icon: str,
+    header_tag: str,
     accent: str,
     theme: dict[str, str],
     body: list[str],
@@ -138,21 +137,26 @@ def card_document(
             f'<title id="title">{escape(title)}</title>',
             f'<desc id="desc">{escape(description)}</desc>',
             "<defs>",
-            f'<linearGradient id="hbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{accent}" stop-opacity="0.8"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient>',
-            f'<clipPath id="frame"><rect x="{ox + 0.5:g}" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="12"/></clipPath>',
+            grid_pattern("grid", theme["grid"], theme["grid_opacity"], step=18),
+            scanline_pattern("scan", theme["scan"], theme["scan_opacity"]),
+            f'<clipPath id="frame"><rect x="{ox + 1}" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}"/></clipPath>',
             "</defs>",
+            f'<rect x="{ox + 1}" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.5" shape-rendering="crispEdges"/>',
             '<g clip-path="url(#frame)">',
-            f'<rect x="{ox}" y="0" width="{CARD_W}" height="{CARD_H}" fill="{theme["surface"]}"/>',
-            f'<rect x="{ox + 20}" y="0" width="108" height="2" rx="1" fill="url(#hbar)"/>',
-            f'<g transform="translate({ox + 20}, 17)" fill="none" stroke="{accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{header_icon}</g>',
-            sans_text(ox + 42, 29, header_label, 12.5, theme["fg"], weight=600, spacing="-0.1"),
-            f'<circle cx="{ox + CARD_W - 94}" cy="24.5" r="2.6" fill="{theme["emerald"]}"/>',
-            mono_text(ox + CARD_W - 20, 28.5, f"{date}", 10, theme["muted"], weight=500, anchor="end"),
+            f'<rect x="{ox + 1}" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" fill="url(#grid)"/>',
+            f'<rect x="{ox + 1}" y="1" width="{CARD_W - 2}" height="28" fill="{theme["inset"]}"/>',
+            f'<path d="M{ox + 1} 29H{ox + CARD_W - 1}" stroke="{theme["border_soft"]}" shape-rendering="crispEdges"/>',
+            f'<rect x="{ox + 16}" y="11" width="7" height="7" fill="{accent}" shape-rendering="crispEdges"/>',
+            mono_text(ox + 30, 18.5, header_tag, 10.5, theme["fg"], weight=700, spacing="0.8"),
+            f'<rect x="{ox + CARD_W - 56}" y="11" width="6" height="6" fill="{theme["green"]}" shape-rendering="crispEdges"/>',
+            mono_text(ox + CARD_W - 16, 18.5, "LIVE", 9.8, theme["green"], weight=700, anchor="end", spacing="0.8"),
             *body,
-            f'<path d="M{ox + 20} 174H{ox + CARD_W - 20}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
-            mono_text(ox + 20, 191, footer_left, 10, theme["muted"], weight=500),
+            f'<path d="M{ox + 18} 176H{ox + CARD_W - 18}" stroke="{theme["border_soft"]}" stroke-dasharray="3 3" shape-rendering="crispEdges"/>',
+            mono_text(ox + 18, 194, footer_left, 9.8, theme["muted"], weight=500),
+            mono_text(ox + CARD_W - 18, 194, f"SYNC {date}", 9.8, theme["muted"], weight=600, anchor="end"),
+            f'<rect x="{ox + 1}" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" fill="url(#scan)"/>',
             "</g>",
-            f'<rect x="{ox + 0.5:g}" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="12" fill="none" stroke="{theme["border"]}" stroke-width="1"/>',
+            pixel_brackets(ox, 0, CARD_W, CARD_H, accent, span=10, thickness=2, inset=1),
             "</svg>",
             "",
         ]
@@ -163,36 +167,35 @@ def build_stats(login: str, user: dict, repos: list[dict], date: str, theme: dic
     ox = 0
     source = [repo for repo in repos if not repo["fork"]]
     metrics = [
-        ("Public Repos", integer(user.get("public_repos"), "public repositories"), "includes forks", theme["accent"]),
-        ("Source Stars", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos", theme["amber"]),
-        ("Followers", integer(user.get("followers"), "followers"), "GitHub followers", theme["cyan"]),
-        ("Source Repos", len(source), "owned nonfork repos", theme["emerald"]),
+        ("PUBLIC REPOS", integer(user.get("public_repos"), "public repositories"), "includes forks", theme["cyan"]),
+        ("SOURCE STARS", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos", theme["yellow"]),
+        ("FOLLOWERS", integer(user.get("followers"), "followers"), "GitHub followers", theme["magenta"]),
+        ("SOURCE REPOS", len(source), "owned nonfork repos", theme["green"]),
     ]
     body: list[str] = []
-    panel_w, panel_h = 211, 56
+    panel_w, panel_h = 213, 58
     for idx, (label_text, value, _, accent) in enumerate(metrics):
         col, row = idx % 2, idx // 2
-        px = ox + 20 + col * (panel_w + 12)
-        py = 44 + row * (panel_h + 10)
+        px = ox + 18 + col * (panel_w + 12)
+        py = 42 + row * (panel_h + 10)
         body.extend(
             [
-                f'<rect x="{px}" y="{py}" width="{panel_w}" height="{panel_h}" rx="8" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
-                f'<circle cx="{px + panel_w - 14}" cy="{py + 14}" r="2.75" fill="{accent}"/>',
-                sans_text(px + 14, py + 20, label_text, 11, theme["muted"], weight=500),
-                mono_text(px + 14, py + 44, f"{value:,}", 20, theme["fg"], weight=700, spacing="-0.4"),
+                f'<rect x="{px}" y="{py}" width="{panel_w}" height="{panel_h}" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" stroke-width="1" shape-rendering="crispEdges"/>',
+                f'<rect x="{px}" y="{py}" width="4" height="{panel_h}" fill="{accent}" shape-rendering="crispEdges"/>',
+                f'<rect x="{px + panel_w - 10}" y="{py + 6}" width="4" height="4" fill="{accent}" shape-rendering="crispEdges"/>',
+                mono_text(px + 14, py + 20, label_text, 9.8, theme["muted"], weight=700, spacing="0.8"),
+                mono_text(px + 14, py + 46, f"{value:,}", 22, theme["fg"], weight=700),
             ]
         )
-    icon = '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" transform="scale(0.625)"/>'
     description = "; ".join(f"{name}: {val} ({note})" for name, val, note, _ in metrics)
-    return card_document(
+    return hud_document(
         title=f"GitHub statistics for {login}",
         description=description,
-        header_label="GitHub Overview",
-        header_icon=icon,
-        accent=theme["accent"],
+        header_tag="SYS.TELEMETRY // GITHUB_STATS",
+        accent=theme["cyan"],
         theme=theme,
         body=body,
-        footer_left="Public incl. forks · Source = owned non-forks",
+        footer_left="PUBLIC INCL. FORKS · SOURCE = NONFORKS",
         date=date,
         ox=ox,
     )
@@ -211,58 +214,59 @@ def build_metrics(
     rows = language_rows(totals)
     total = sum(totals.values())
     colors = DARK_LANGUAGE_COLORS if dark else LIGHT_LANGUAGE_COLORS
-    bar_x, bar_y, bar_w, bar_h = ox + 20, 46, CARD_W - 40, 8
-    body: list[str] = []
+    bar_x, bar_y, bar_w, bar_h = ox + 18, 42, CARD_W - 36, 14
+    body = [
+        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" shape-rendering="crispEdges"/>',
+    ]
     if total:
+        inner_x, inner_y, inner_w, inner_h = bar_x + 2, bar_y + 2, bar_w - 4, bar_h - 4
         body.extend(
             [
-                f'<defs><clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/></clipPath></defs>',
-                f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{theme["elevated"]}"/>',
+                f'<defs><clipPath id="langbar"><rect x="{inner_x}" y="{inner_y}" width="{inner_w}" height="{inner_h}"/></clipPath></defs>',
                 '<g clip-path="url(#langbar)">',
             ]
         )
-        cx = float(bar_x)
+        cx = float(inner_x)
         for index, (_, amount) in enumerate(rows):
-            seg_w = amount / total * bar_w
+            seg_w = amount / total * inner_w
             body.append(
-                f'<rect x="{cx:.4f}" y="{bar_y}" width="{seg_w:.4f}" height="{bar_h}" fill="{colors[index]}"/>'
+                f'<rect x="{cx:.4f}" y="{inner_y}" width="{seg_w:.4f}" height="{inner_h}" fill="{colors[index]}" shape-rendering="crispEdges"/>'
             )
-            if index > 0:
-                body.append(
-                    f'<rect x="{cx - 0.75:.4f}" y="{bar_y}" width="1.5" height="{bar_h}" fill="{theme["surface"]}"/>'
-                )
             cx += seg_w
+        # Clean pixel tick dividers over the bar
+        for tick in range(inner_x + 14, inner_x + inner_w, 14):
+            body.append(
+                f'<rect x="{tick}" y="{inner_y}" width="2" height="{inner_h}" fill="{theme["surface"]}" fill-opacity="0.72" shape-rendering="crispEdges"/>'
+            )
         body.append("</g>")
         for index, (name, amount) in enumerate(rows):
             col, row = index % 2, index // 2
-            lx = ox + 20 + col * 223
+            lx = ox + 18 + col * 225
             ly = 74 + row * 30
             body.extend(
                 [
-                    f'<rect x="{lx}" y="{ly}" width="211" height="24" rx="6" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
-                    f'<circle cx="{lx + 12}" cy="{ly + 12}" r="3.5" fill="{colors[index]}"/>',
-                    sans_text(lx + 23, ly + 15.8, name, 11.5, theme["fg"], weight=500),
-                    mono_text(lx + 199, ly + 15.8, f"{amount / total:.1%}", 11, theme["secondary"], weight=600, anchor="end"),
+                    f'<rect x="{lx}" y="{ly}" width="213" height="24" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" shape-rendering="crispEdges"/>',
+                    f'<rect x="{lx + 7}" y="{ly + 7}" width="9" height="9" fill="{colors[index]}" shape-rendering="crispEdges"/>',
+                    mono_text(lx + 22, ly + 15.5, name, 11, theme["fg"], weight=600),
+                    mono_text(lx + 204, ly + 15.5, f"{amount / total:.1%}", 10.8, colors[index], weight=700, anchor="end"),
                 ]
             )
     else:
-        body.append(sans_text(ox + 20, 84, "No language bytes reported.", 12, theme["muted"]))
+        body.append(mono_text(ox + 18, 96, "NO LANGUAGE BYTES REPORTED.", 12, theme["muted"]))
 
-    icon = '<polyline points="16 18 22 12 16 6" transform="scale(0.625)"/><polyline points="8 6 2 12 8 18" transform="scale(0.625)"/>'
     description = (
         f"Language byte share across {analyzed} public owned nonfork repositories "
         f"({with_languages} with language data); profile repository excluded. "
         + ("; ".join(f"{name}: {amount / total:.1%}" for name, amount in rows) if total else "No language bytes reported.")
     )
-    return card_document(
+    return hud_document(
         title=f"Repository languages for {login}",
         description=description,
-        header_label="Language Breakdown",
-        header_icon=icon,
-        accent=theme["cyan"],
+        header_tag="CODE.DNA // LANGUAGE_BYTES",
+        accent=theme["magenta"],
         theme=theme,
         body=body,
-        footer_left=f"{analyzed} source repos analyzed · profile repo excluded",
+        footer_left=f"{analyzed} SOURCE REPOS · PROFILE EXCLUDED",
         date=date,
         ox=ox,
     )

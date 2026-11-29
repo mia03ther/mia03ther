@@ -16,7 +16,7 @@
 
 ---
 
-### Selected Builds
+### <samp>// SELECTED_BUILDS</samp>
 
 <p align="center">
   <a href="https://github.com/mia03ther/kite-x402-chaos-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/kite-x402-chaos-lab-dark.svg"><img src="./assets/projects/kite-x402-chaos-lab-light.svg" alt="kite-x402-chaos-lab — Adversarial conformance runner for Kite x402 payment endpoints" width="50%"></picture></a><a href="https://github.com/mia03ther/dafeiyu-wechat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/dafeiyu-wechat-dark.svg"><img src="./assets/projects/dafeiyu-wechat-light.svg" alt="dafeiyu-wechat — AstrBot + custom WeChat bridge AI companion" width="50%"></picture></a>
@@ -41,7 +41,7 @@
 
 ---
 
-### Stack & Focus
+### <samp>// STACK_&_FOCUS</samp>
 
 <p align="center">
   <picture>
@@ -52,7 +52,7 @@
 
 ---
 
-### Telemetry
+### <samp>// TELEMETRY</samp>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg"><img src="./assets/generated/stats-light.svg" alt="GitHub public repositories, source repositories, stars and followers" width="50%"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/metrics-dark.svg"><img src="./assets/generated/metrics-light.svg" alt="Language byte shares across public non-fork repositories, excluding this profile" width="50%"></picture>
