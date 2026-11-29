@@ -1,28 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="154" viewBox="0 0 420 154" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="142" viewBox="0 0 480 142" role="img" aria-labelledby="title desc">
 <title id="title">web3-learning-wiki</title>
-<desc id="desc">Open-source Web3 x AI field notes: Bittensor, Reactive Network &amp; ETHShenzhen build logs.</desc>
+<desc id="desc">Open-source Web3 × AI field notes covering Bittensor, Reactive Network &amp; ETHShenzhen build logs.</desc>
 <defs>
-<pattern id="pgrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#222c4f" stroke-width="1" stroke-opacity="0.14"/></pattern>
-<pattern id="pscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000000" fill-opacity="0.22"/></pattern>
-<clipPath id="pclip"><polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10"/></clipPath>
+<linearGradient id="accentbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d29922" stop-opacity="0.8"/><stop offset="1" stop-color="#d29922" stop-opacity="0"/></linearGradient>
+<clipPath id="cclip"><rect x="0.5" y="0.5" width="473" height="141" rx="12"/></clipPath>
 </defs>
-<polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10" fill="#11172d" stroke="#2d3b6b" stroke-width="1.5"/>
-<g clip-path="url(#pclip)">
-<rect width="420" height="154" fill="url(#pgrid)"/>
-<rect width="420" height="26" fill="#0c1020"/>
-<path d="M0 26H420" stroke="#222c4f" shape-rendering="crispEdges"/>
-<rect x="0" y="0" width="4" height="154" fill="#38bdf8" shape-rendering="crispEdges"/>
-<rect x="14" y="9" width="8" height="8" fill="#38bdf8" shape-rendering="crispEdges"/>
-<text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#8a97ba" text-anchor="start" letter-spacing="0.8">PRJ_05 // 2026.11 // MKDOCS</text>
-<text x="406" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#38bdf8" text-anchor="end" letter-spacing="0.8">SITE -&gt;</text>
-<text x="16" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="15" font-weight="700" fill="#eef2ff" text-anchor="start" letter-spacing="0.2">web3-learning-wiki</text>
-<path d="M377,36h18v3h-18zM377,39h3v3h-3zM392,39h3v3h-3zM377,42h3v3h-3zM392,42h3v3h-3zM377,45h18v3h-18zM377,48h3v3h-3zM392,48h3v3h-3zM377,51h18v3h-18zM377,54h3v3h-3zM392,54h3v3h-3z" fill="#38bdf8" shape-rendering="crispEdges"/><path d="M380,39h12v3h-12zM380,42h12v3h-12zM380,48h12v3h-12z" fill="#eef2ff" shape-rendering="crispEdges"/>
-<text x="16" y="77" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#8a97ba" text-anchor="start">Open-source Web3 x AI field notes: Bittensor,</text>
-<text x="16" y="97" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#8a97ba" text-anchor="start">Reactive Network &amp; ETHShenzhen build logs.</text>
-<rect x="16" y="118" width="42" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="37" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.6">WIKI</text>
-<rect x="65" y="118" width="63" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="96.5" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.6">WEB3-AI</text>
-<rect x="135" y="118" width="63" height="20" fill="#0c1020" stroke="#222c4f" shape-rendering="crispEdges"/><text x="166.5" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.6">★2 LIVE</text>
-<rect width="420" height="154" fill="url(#pscan)"/>
+<g clip-path="url(#cclip)">
+<rect x="0" y="0" width="474" height="142" fill="#161b22"/>
+<rect x="22" y="0" width="112" height="2" rx="1" fill="url(#accentbar)"/>
+<g transform="translate(22, 22)" fill="none" stroke="#d29922" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(0.667)"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g></g>
+<text x="46" y="34.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#f0f6fc" text-anchor="start" letter-spacing="-0.2">web3-learning-wiki</text>
+<rect x="366" y="20" width="86" height="20" rx="6" fill="#1e242e" stroke="#3fb950" stroke-opacity="0.5" stroke-width="1"/>
+<text x="409" y="33.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#3fb950" text-anchor="middle" letter-spacing="0.4">★ 2 · LIVE</text>
+<text x="22" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b6" text-anchor="start">Open-source Web3 × AI field notes covering Bittensor,</text>
+<text x="22" y="83" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b6" text-anchor="start">Reactive Network &amp; ETHShenzhen build logs.</text>
+<path d="M22 104H452" stroke="#262c36" stroke-width="1"/>
+<circle cx="26" cy="121" r="3.8" fill="#d29922"/>
+<text x="37" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#9da7b6" text-anchor="start">MkDocs</text>
+<text x="436" y="124.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#7d8590" text-anchor="end">Field Notes · Wiki</text>
+<text x="452" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#7d8590" text-anchor="end">↗</text>
 </g>
-<path d="M4,13V4H13 M407,4H416V13 M4,141V150H13 M407,150H416V141" fill="none" stroke="#38bdf8" stroke-width="2" shape-rendering="crispEdges"/>
+<rect x="0.5" y="0.5" width="473" height="141" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
 </svg>

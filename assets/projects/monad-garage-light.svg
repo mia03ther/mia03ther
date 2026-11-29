@@ -1,28 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="154" viewBox="0 0 420 154" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="142" viewBox="0 0 480 142" role="img" aria-labelledby="title desc">
 <title id="title">monad-garage</title>
 <desc id="desc">GENESIS GARAGE on Monad Testnet: swap parts, verify budget on-chain &amp; race the champion ghost.</desc>
 <defs>
-<pattern id="pgrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#c5d0ea" stroke-width="1" stroke-opacity="0.16"/></pattern>
-<pattern id="pscan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#1b2345" fill-opacity="0.035"/></pattern>
-<clipPath id="pclip"><polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10"/></clipPath>
+<linearGradient id="accentbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a7f37" stop-opacity="0.8"/><stop offset="1" stop-color="#1a7f37" stop-opacity="0"/></linearGradient>
+<clipPath id="cclip"><rect x="6.5" y="0.5" width="473" height="141" rx="12"/></clipPath>
 </defs>
-<polygon points="10,1 410,1 419,10 419,144 410,153 10,153 1,144 1,10" fill="#ffffff" stroke="#1b2345" stroke-width="1.5"/>
-<g clip-path="url(#pclip)">
-<rect width="420" height="154" fill="url(#pgrid)"/>
-<rect width="420" height="26" fill="#f7f9ff"/>
-<path d="M0 26H420" stroke="#c5d0ea" shape-rendering="crispEdges"/>
-<rect x="0" y="0" width="4" height="154" fill="#048a5e" shape-rendering="crispEdges"/>
-<rect x="14" y="9" width="8" height="8" fill="#048a5e" shape-rendering="crispEdges"/>
-<text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#4b5778" text-anchor="start" letter-spacing="0.8">PRJ_04 // 2026.11 // SOL+WEB</text>
-<text x="406" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10" font-weight="700" fill="#048a5e" text-anchor="end" letter-spacing="0.8">DEMO -&gt;</text>
-<text x="16" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="15" font-weight="700" fill="#11162b" text-anchor="start" letter-spacing="0.2">monad-garage</text>
-<path d="M380,39h12v3h-12zM377,42h3v3h-3zM392,42h3v3h-3zM374,45h24v3h-24zM374,48h9v3h-9zM386,48h12v3h-12zM374,51h24v3h-24z" fill="#048a5e" shape-rendering="crispEdges"/><path d="M380,42h12v3h-12zM383,48h3v3h-3zM377,54h6v3h-6zM389,54h6v3h-6z" fill="#1b2345" shape-rendering="crispEdges"/>
-<text x="16" y="77" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#4b5778" text-anchor="start">GENESIS GARAGE on Monad Testnet: swap parts,</text>
-<text x="16" y="97" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Arial, sans-serif" font-size="12" font-weight="500" fill="#4b5778" text-anchor="start">verify budget on-chain &amp; race the champion ghost.</text>
-<rect x="16" y="118" width="49" height="20" fill="#f7f9ff" stroke="#c5d0ea" shape-rendering="crispEdges"/><text x="40.5" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#048a5e" text-anchor="middle" letter-spacing="0.6">MONAD</text>
-<rect x="72" y="118" width="98" height="20" fill="#f7f9ff" stroke="#c5d0ea" shape-rendering="crispEdges"/><text x="121" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#048a5e" text-anchor="middle" letter-spacing="0.6">ONCHAIN-GAME</text>
-<rect x="177" y="118" width="42" height="20" fill="#f7f9ff" stroke="#c5d0ea" shape-rendering="crispEdges"/><text x="198" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="9" font-weight="700" fill="#048a5e" text-anchor="middle" letter-spacing="0.6">LIVE</text>
-<rect width="420" height="154" fill="url(#pscan)"/>
+<g clip-path="url(#cclip)">
+<rect x="6" y="0" width="474" height="142" fill="#ffffff"/>
+<rect x="28" y="0" width="112" height="2" rx="1" fill="url(#accentbar)"/>
+<g transform="translate(28, 22)" fill="none" stroke="#1a7f37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(0.667)"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></g></g>
+<text x="52" y="34.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="650" fill="#1f2328" text-anchor="start" letter-spacing="-0.2">monad-garage</text>
+<rect x="413" y="20" width="45" height="20" rx="6" fill="#f6f8fa" stroke="#1a7f37" stroke-opacity="0.5" stroke-width="1"/>
+<text x="435.5" y="33.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#1a7f37" text-anchor="middle" letter-spacing="0.4">LIVE</text>
+<text x="28" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">GENESIS GARAGE on Monad Testnet: swap parts,</text>
+<text x="28" y="83" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">verify budget on-chain &amp; race the champion ghost.</text>
+<path d="M28 104H458" stroke="#e5e9f0" stroke-width="1"/>
+<circle cx="32" cy="121" r="3.8" fill="#1a7f37"/>
+<text x="43" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="500" fill="#57606a" text-anchor="start">Solidity · Web</text>
+<text x="442" y="124.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" fill="#6e7781" text-anchor="end">Monad · Onchain Game</text>
+<text x="458" y="124.5" font-family="Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#6e7781" text-anchor="end">↗</text>
 </g>
-<path d="M4,13V4H13 M407,4H416V13 M4,141V150H13 M407,150H416V141" fill="none" stroke="#048a5e" stroke-width="2" shape-rendering="crispEdges"/>
+<rect x="6.5" y="0.5" width="473" height="141" rx="12" fill="none" stroke="#d0d7de" stroke-width="1"/>
 </svg>

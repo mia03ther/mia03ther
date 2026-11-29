@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render static Cyberpunk Pixel SVG assets (hero, nav buttons, project cards, tech matrix).
+"""Render GitHub-native Bento SVG assets (hero, stack bento & flush 50% project cards).
 
 Usage: python scripts/render_profile_art.py
-Standard library only. Shares palettes and pixel primitives with update_profile.py.
+Standard library only. Shares palettes and typography helpers with update_profile.py.
 """
 from __future__ import annotations
 
@@ -15,98 +15,40 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from cyber_theme import (
-    THEMES,
-    chamfer_points,
-    grid_pattern,
-    mono_text,
-    pixel_brackets,
-    render_pixel_sprite,
-    render_pixel_text,
-    sans_text,
-    scanline_pattern,
-)
+from profile_theme import THEMES, dot_grid_pattern, mono_text, sans_text
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
-CYBER_CAT_SPRITE: tuple[str, ...] = (
-    "..MM........MM..",
-    ".MBBM......MBBM.",
-    ".MBBBMMMMMMBBBM.",
-    ".BBBBBBBBBBBBBB.",
-    ".BBCCCCCCCCCCBB.",
-    ".BCWWWCCCCCCWCB.",
-    ".BBCCCCCCCCCCBB.",
-    ".BBBBBBBBBBBBBB.",
-    ".BYYBBBBBBBBYYB.",
-    "..BBBBBBBBBBBB..",
-    "...BBMMMMMMBB...",
-    "..BBCCCCCCCCBB..",
-    "..BBCBBBBBBCBB..",
-    "...BBBBBBBBBB...",
-)
-
-PROJECT_SPRITES: dict[str, tuple[str, ...]] = {
-    "bolt": (
-        "....AA..",
-        "...AA...",
-        "..AA....",
-        ".AAAAAA.",
-        "....AA..",
-        "...AA...",
-        "..AA....",
-        ".A......",
+# Clean 16x16 Lucide-style stroke icons (stroke-width="1.6", round caps/joins).
+ICONS: dict[str, str] = {
+    "zap": '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" transform="scale(0.667)"/>',
+    "bot": (
+        '<g transform="scale(0.667)">'
+        '<rect x="3" y="11" width="18" height="10" rx="2"/>'
+        '<circle cx="12" cy="5" r="2"/>'
+        '<path d="M12 7v4M8 16h.01M16 16h.01"/>'
+        "</g>"
     ),
-    "cat": (
-        ".A....A.",
-        "AA....AA",
-        "AAAAAAAA",
-        "ABBBBBBA",
-        "AAAAAAAA",
-        "AA.AA.AA",
-        ".AAAAAA.",
-        "..AAAA..",
-    ),
-    "chain": (
-        "..AAAA..",
-        ".A....A.",
-        ".A.BB.A.",
-        "..BBBB..",
-        ".A.BB.A.",
-        ".A....A.",
-        "..AAAA..",
-        "........",
-    ),
-    "car": (
-        "........",
-        "..AAAA..",
-        ".ABBBBA.",
-        "AAAAAAAA",
-        "AAABAAAA",
-        "AAAAAAAA",
-        ".BB..BB.",
-        "........",
+    "activity": '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" transform="scale(0.667)"/>',
+    "cpu": (
+        '<g transform="scale(0.667)">'
+        '<rect x="5" y="5" width="14" height="14" rx="2"/>'
+        '<rect x="9" y="9" width="6" height="6"/>'
+        '<path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>'
+        "</g>"
     ),
     "book": (
-        ".AAAAAA.",
-        ".ABBBBA.",
-        ".ABBBBA.",
-        ".AAAAAA.",
-        ".ABBBBA.",
-        ".AAAAAA.",
-        ".A....A.",
-        "........",
+        '<g transform="scale(0.667)">'
+        '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>'
+        '<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'
+        "</g>"
     ),
     "shield": (
-        ".AAAAAA.",
-        "AABBBBAA",
-        "ABBBBBBA",
-        "ABBAABBA",
-        ".ABBBBA.",
-        "..ABBA..",
-        "...AA...",
-        "........",
+        '<g transform="scale(0.667)">'
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+        '<path d="m9 12 2 2 4-4"/>'
+        "</g>"
     ),
 }
 
@@ -114,412 +56,291 @@ PROJECT_SPRITES: dict[str, tuple[str, ...]] = {
 @dataclass(frozen=True)
 class ProjectCard:
     slug: str
-    slot: str
-    date_lang: str
     title: str
+    badge: str
+    badge_live: bool
     line1: str
     line2: str
-    tags: tuple[str, ...]
-    cta: str
-    accent_key: str
-    sprite: str
+    language: str
+    lang_color_key: str
+    tags: str
+    icon: str
 
 
 PROJECTS: tuple[ProjectCard, ...] = (
     ProjectCard(
         slug="kite-x402-chaos-lab",
-        slot="PRJ_01",
-        date_lang="2026.11 // TS",
         title="kite-x402-chaos-lab",
-        line1="Adversarial conformance runner for Kite x402",
-        line2="payment APIs: replay, auth & idempotency probes.",
-        tags=("x402", "CHAOS-TEST", "CLI"),
-        cta="REPO ->",
-        accent_key="cyan",
-        sprite="bolt",
+        badge="2026.11",
+        badge_live=False,
+        line1="Adversarial conformance runner for Kite x402 payment",
+        line2="endpoints: replay, auth & idempotency probes.",
+        language="TypeScript",
+        lang_color_key="cyan",
+        tags="x402 · Chaos CLI",
+        icon="zap",
     ),
     ProjectCard(
         slug="dafeiyu-wechat",
-        slot="PRJ_02",
-        date_lang="2026.11 // PY",
         title="dafeiyu-wechat",
-        line1="AstrBot + custom WeChat bridge AI companion",
-        line2="with vision parsing & scheduled daily posters.",
-        tags=("ASTRBOT", "VISION", "★1"),
-        cta="REPO ->",
-        accent_key="magenta",
-        sprite="cat",
+        badge="★ 1",
+        badge_live=False,
+        line1="AstrBot + custom WeChat bridge AI companion with",
+        line2="vision parsing, memory & scheduled daily posters.",
+        language="Python",
+        lang_color_key="accent",
+        tags="AstrBot · Vision",
+        icon="bot",
     ),
     ProjectCard(
         slug="reactive-wallet-watch",
-        slot="PRJ_03",
-        date_lang="2026.11 // SOL",
         title="reactive-wallet-transfer-watch",
-        line1="Cross-chain ERC-20 monitor via Reactive Network:",
-        line2="Sepolia logs trigger Lasna callback alerts.",
-        tags=("REACTIVE", "SOLIDITY", "OMNI"),
-        cta="REPO ->",
-        accent_key="yellow",
-        sprite="chain",
+        badge="2026.11",
+        badge_live=False,
+        line1="Cross-chain ERC-20 transfer monitor via Reactive",
+        line2="Network: Sepolia event logs trigger Lasna callbacks.",
+        language="Solidity",
+        lang_color_key="violet",
+        tags="Reactive · EVM",
+        icon="activity",
     ),
     ProjectCard(
         slug="monad-garage",
-        slot="PRJ_04",
-        date_lang="2026.11 // SOL+WEB",
         title="monad-garage",
+        badge="LIVE",
+        badge_live=True,
         line1="GENESIS GARAGE on Monad Testnet: swap parts,",
         line2="verify budget on-chain & race the champion ghost.",
-        tags=("MONAD", "ONCHAIN-GAME", "LIVE"),
-        cta="DEMO ->",
-        accent_key="green",
-        sprite="car",
+        language="Solidity · Web",
+        lang_color_key="emerald",
+        tags="Monad · Onchain Game",
+        icon="cpu",
     ),
     ProjectCard(
         slug="web3-learning-wiki",
-        slot="PRJ_05",
-        date_lang="2026.11 // MKDOCS",
         title="web3-learning-wiki",
-        line1="Open-source Web3 x AI field notes: Bittensor,",
+        badge="★ 2 · LIVE",
+        badge_live=True,
+        line1="Open-source Web3 × AI field notes covering Bittensor,",
         line2="Reactive Network & ETHShenzhen build logs.",
-        tags=("WIKI", "WEB3-AI", "★2 LIVE"),
-        cta="SITE ->",
-        accent_key="blue",
-        sprite="book",
+        language="MkDocs",
+        lang_color_key="amber",
+        tags="Field Notes · Wiki",
+        icon="book",
     ),
     ProjectCard(
         slug="veritas-os",
-        slot="PRJ_06",
-        date_lang="2026.09 // TS",
         title="VeritasOS",
+        badge="★ 1",
+        badge_live=False,
         line1="Auditable AI trust layer combining smart-contract",
         line2="escrow, AI Judge verdicts & MCP risk scoring.",
-        tags=("AI-JUDGE", "MCP", "★1"),
-        cta="REPO ->",
-        accent_key="violet",
-        sprite="shield",
+        language="TypeScript",
+        lang_color_key="rose",
+        tags="AI Judge · MCP",
+        icon="shield",
     ),
 )
 
-NAV_ITEMS = (
-    ("nav-x", "X / TWITTER", "cyan"),
-    ("nav-portfolio", "PORTFOLIO", "magenta"),
-    ("nav-wiki", "WEB3 WIKI", "yellow"),
-    ("nav-email", "EMAIL", "violet"),
-)
-
-STACK_COLUMNS = (
+STACK_COLUMNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
-        "01 // LANGUAGES & WEB",
+        "01 · LANGUAGES",
+        "accent",
+        ("TypeScript", "Python", "Solidity", "JavaScript", "SQL", "Shell"),
+    ),
+    (
+        "02 · AI & WEB3 PROTOCOLS",
         "cyan",
-        (
-            ("Python", 5),
-            ("TypeScript", 5),
-            ("Solidity", 4),
-            ("React / Next.js", 4),
-            ("Tailwind CSS", 4),
-        ),
+        ("AI Agents", "MCP", "x402", "Foundry", "EVM / Reactive", "Onchain Data"),
     ),
     (
-        "02 // AI & WEB3 PROTOCOL",
-        "magenta",
-        (
-            ("AI Agents / LLM", 5),
-            ("MCP Tooling", 5),
-            ("x402 Payments", 4),
-            ("EVM / Reactive", 4),
-            ("Onchain Data / ZK", 4),
-        ),
-    ),
-    (
-        "03 // RUNTIME & INFRA",
-        "yellow",
-        (
-            ("Node.js / CLI", 5),
-            ("GitHub Actions", 4),
-            ("Docker / Linux", 4),
-            ("SQLite / Prisma", 4),
-            ("MkDocs / Pages", 4),
-        ),
+        "03 · WEB & INFRASTRUCTURE",
+        "emerald",
+        ("React", "Next.js", "Node.js", "Docker", "SQLite", "GitHub Actions"),
     ),
 )
-
-
-def _skyline_blocks() -> str:
-    """Crisp pixel night-city skyline silhouette along the bottom right of hero."""
-    buildings = [
-        (465, 198, 22, 46),
-        (490, 184, 28, 60),
-        (522, 192, 18, 52),
-        (544, 174, 30, 70),
-        (578, 188, 24, 56),
-        (606, 166, 32, 78),
-        (642, 180, 22, 64),
-        (668, 170, 26, 74),
-        (698, 192, 20, 52),
-        (826, 176, 24, 68),
-        (854, 188, 26, 56),
-    ]
-    windows = [
-        (496, 192, "#00f5d4"),
-        (506, 200, "#ffe600"),
-        (550, 182, "#ff2a85"),
-        (560, 194, "#00f5d4"),
-        (552, 206, "#00f5d4"),
-        (612, 174, "#ffe600"),
-        (624, 186, "#00f5d4"),
-        (614, 198, "#ff2a85"),
-        (674, 178, "#00f5d4"),
-        (682, 190, "#ffe600"),
-        (832, 186, "#ff2a85"),
-        (860, 196, "#00f5d4"),
-    ]
-    parts = [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#111936" shape-rendering="crispEdges"/>'
-        for x, y, w, h in buildings
-    ]
-    for idx, (wx, wy, color) in enumerate(windows):
-        delay = (idx % 5) * 0.7
-        parts.append(
-            f'<rect x="{wx}" y="{wy}" width="4" height="4" fill="{color}" shape-rendering="crispEdges">'
-            f'<animate attributeName="opacity" values="0.9;0.25;0.9" dur="{2.4 + (idx % 3) * 0.8:.1f}s" '
-            f'begin="{delay:.1f}s" repeatCount="indefinite"/></rect>'
-        )
-    return "".join(parts)
-
-
-def _perspective_grid() -> str:
-    """Synthwave cyberpunk perspective grid floor."""
-    lines = ['<path d="M0 212H900 M0 222H900 M0 234H900" stroke="#ff2a85" stroke-opacity="0.22" stroke-width="1"/>']
-    for x in range(40, 900, 60):
-        dx = (x - 450) * 1.45
-        lines.append(
-            f'<line x1="{x}" y1="204" x2="{450 + dx:g}" y2="246" stroke="#7b2cbf" stroke-opacity="0.28" stroke-width="1"/>'
-        )
-    return "".join(lines)
 
 
 def build_hero(mode: str) -> str:
-    w, h = 900, 252
-    outer_bg = "#060811" if mode == "dark" else "#e9eefb"
-    frame_stroke = "#2d3b6b" if mode == "dark" else "#1b2345"
-    # Keep the CRT terminal interior dark in both themes so neon pixel art pops cleanly.
-    screen_pts = chamfer_points(4, 4, w - 8, h - 8, cut=12)
-    outer_pts = chamfer_points(1, 1, w - 2, h - 2, cut=12)
+    w, h = 960, 206
+    t = THEMES[mode]
+    is_dark = mode == "dark"
 
-    cat_palette = {
-        "B": "#172040",
-        "M": "#ff2a85",
-        "C": "#00f5d4",
-        "W": "#ffffff",
-        "Y": "#ffe600",
-    }
+    glow_a = "#818cf8" if is_dark else "#6366f1"
+    glow_b = "#f472b6" if is_dark else "#ec4899"
+    glow_a_op = "0.14" if is_dark else "0.07"
+    glow_b_op = "0.08" if is_dark else "0.04"
+    top_highlight = "#a5b4fc" if is_dark else "#6366f1"
+    top_hi_op = "0.4" if is_dark else "0.22"
 
-    chips = [
-        ("x402", "#00f5d4"),
-        ("MCP", "#ff2a85"),
-        ("SOL", "#ffe600"),
-        ("PY / TS", "#b565ff"),
-        ("AGENTS", "#38bdf8"),
+    pills = [
+        ("AI Agents", t["accent"]),
+        ("x402 & MCP", t["cyan"]),
+        ("Solidity / EVM", t["violet"]),
+        ("Python · TypeScript", t["rose"]),
     ]
-    chip_svgs: list[str] = []
-    cx = 36
-    for label_text, color in chips:
-        cw = len(label_text) * 8 + 20
-        chip_svgs.append(
-            f'<rect x="{cx}" y="174" width="{cw}" height="22" fill="#0e1429" stroke="{color}" stroke-width="1" shape-rendering="crispEdges"/>'
-            f'<rect x="{cx}" y="174" width="3" height="22" fill="{color}" shape-rendering="crispEdges"/>'
-            + mono_text(cx + cw / 2 + 1, 189, label_text, 10, color, weight=700, anchor="middle", spacing="0.8")
+    pill_svgs: list[str] = []
+    px = 32
+    for label, dot_color in pills:
+        pw = round(len(label) * 6.8 + 30)
+        pill_svgs.append(
+            f'<rect x="{px}" y="152" width="{pw}" height="26" rx="7" '
+            f'fill="{t["elevated"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<circle cx="{px + 12}" cy="165" r="2.75" fill="{dot_color}"/>'
+            + sans_text(px + 21, 169, label, 11.2, t["secondary"], weight=500)
         )
-        cx += cw + 10
+        px += pw + 8
+
+    # Right-side balanced builder.config.ts card
+    cx, cy, cw, ch = 582, 24, 346, 158
+    code_lines = [
+        ("1", "role:", '"AI × Web3 × Data Builder"', t["fg"]),
+        ("2", "focus:", '["Agents", "x402", "EVM"]', t["cyan"]),
+        ("3", "stack:", '["TS", "Python", "Solidity"]', t["accent"]),
+        ("4", "build:", '"open-source & protocol tools"', t["emerald"]),
+        ("5", "state:", '"learning by shipping"', t["rose"]),
+    ]
+    code_svgs: list[str] = []
+    for idx, (num, key, val, val_color) in enumerate(code_lines):
+        ly = cy + 52 + idx * 20
+        code_svgs.extend(
+            [
+                mono_text(cx + 14, ly, num, 10, t["muted"], weight=400),
+                mono_text(cx + 32, ly, key, 10.8, t["secondary"], weight=500),
+                mono_text(cx + 84, ly, val, 10.8, val_color, weight=500),
+            ]
+        )
 
     return "\n".join(
         [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">',
-            '<title id="title">MIA_ETHER — Cyberpunk Pixel Terminal</title>',
-            '<desc id="desc">AI x Web3 x Data Builder. Cyberpunk pixel-art banner with RGB glitch lettering and animated cyber-cat visor.</desc>',
+            '<title id="title">MIA_Ether — AI × Web3 × Data Builder</title>',
+            '<desc id="desc">Minimal editorial developer banner for MIA_Ether focusing on AI Agents, x402 payments, MCP tooling, and EVM systems.</desc>',
             "<defs>",
-            grid_pattern("hgrid", "#222c4f", "0.18", step=20),
-            scanline_pattern("hscan", "#000000", "0.24"),
-            '<radialGradient id="neonglow" cx="84%" cy="52%" r="36%"><stop stop-color="#ff2a85" stop-opacity="0.22"/><stop offset="0.55" stop-color="#00f5d4" stop-opacity="0.12"/><stop offset="1" stop-color="#080b18" stop-opacity="0"/></radialGradient>',
-            f'<clipPath id="crt"><polygon points="{screen_pts}"/></clipPath>',
+            dot_grid_pattern("hdot", t["dot"], t["dot_opacity"], step=20),
+            f'<radialGradient id="hglow1" cx="76%" cy="28%" r="48%"><stop stop-color="{glow_a}" stop-opacity="{glow_a_op}"/><stop offset="1" stop-color="{glow_a}" stop-opacity="0"/></radialGradient>',
+            f'<radialGradient id="hglow2" cx="22%" cy="88%" r="42%"><stop stop-color="{glow_b}" stop-opacity="{glow_b_op}"/><stop offset="1" stop-color="{glow_b}" stop-opacity="0"/></radialGradient>',
+            f'<linearGradient id="topedge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{top_highlight}" stop-opacity="0"/><stop offset="0.3" stop-color="{top_highlight}" stop-opacity="{top_hi_op}"/><stop offset="0.7" stop-color="{t["cyan"]}" stop-opacity="0.22"/><stop offset="1" stop-color="{top_highlight}" stop-opacity="0"/></linearGradient>',
+            f'<clipPath id="hclip"><rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12"/></clipPath>',
             "</defs>",
-            "<style>@media(prefers-reduced-motion:reduce){.anim{display:none}}</style>",
-            f'<rect width="{w}" height="{h}" fill="{outer_bg}" fill-opacity="0"/>',
-            f'<polygon points="{outer_pts}" fill="{outer_bg}" stroke="{frame_stroke}" stroke-width="2"/>',
-            '<g clip-path="url(#crt)">',
-            f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="#080b18"/>',
-            f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="url(#hgrid)"/>',
-            f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="url(#neonglow)"/>',
-            # Top cyber-window status bar
-            '<rect x="4" y="4" width="892" height="28" fill="#0f152b"/>',
-            '<path d="M4 32H896" stroke="#26325b" shape-rendering="crispEdges"/>',
-            '<rect x="20" y="13" width="8" height="8" fill="#ff2a85" shape-rendering="crispEdges"/>',
-            '<rect x="32" y="13" width="8" height="8" fill="#ffe600" shape-rendering="crispEdges"/>',
-            '<rect x="44" y="13" width="8" height="8" fill="#00f5d4" shape-rendering="crispEdges"/>',
-            mono_text(64, 21, "SYS://MIA_ETHER.NODE_03", 11, "#eef2ff", weight=700, spacing="1"),
-            mono_text(850, 21, "GUANGZHOU · UTC+8  [ONLINE]", 11, "#00f5d4", weight=600, anchor="end", spacing="0.6"),
-            '<rect x="862" y="13" width="8" height="8" fill="#39ff14" shape-rendering="crispEdges">'
-            '<animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></rect>',
-            # Horizon skyline + perspective grid
-            _perspective_grid(),
-            _skyline_blocks(),
-            # Pixel-art title with RGB chromatic glitch offset
-            render_pixel_text("MIA_ETHER", 33, 61, 6, "#00f5d4", char_gap=1, opacity=0.88),
-            render_pixel_text("MIA_ETHER", 39, 63, 6, "#ff2a85", char_gap=1, opacity=0.88),
-            render_pixel_text("MIA_ETHER", 36, 62, 6, "#f4f7ff", char_gap=1),
-            # Subtle animated glitch scan bar across title
-            '<rect class="anim" x="32" y="76" width="330" height="3" fill="#00f5d4" fill-opacity="0.35" shape-rendering="crispEdges">'
-            '<animate attributeName="y" values="64;96;72;100;64" dur="4.2s" repeatCount="indefinite"/>'
-            '<animate attributeName="opacity" values="0;0.45;0;0.3;0" dur="4.2s" repeatCount="indefinite"/></rect>',
-            # Prompt & subtitle
-            mono_text(36, 134, "> BUILDER // AI AGENTS · WEB3 · ONCHAIN DATA", 14, "#eef2ff", weight=700, spacing="0.4"),
-            '<rect x="422" y="122" width="8" height="14" fill="#00f5d4" shape-rendering="crispEdges">'
-            '<animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/></rect>',
-            mono_text(36, 156, "SHIPPING EXPERIMENTS IN PUBLIC · OPEN SOURCE & PROTOCOL TOOLING", 11, "#8a97ba", weight=500, spacing="0.8"),
-            *chip_svgs,
-            # Right-side Cyber-Cat Pixel Hologram pedestal & sprite
-            '<rect x="734" y="64" width="114" height="114" fill="#0d1327" stroke="#283663" stroke-width="1.5" shape-rendering="crispEdges"/>',
-            '<rect x="734" y="64" width="114" height="4" fill="#00f5d4" shape-rendering="crispEdges"/>',
-            '<rect x="734" y="174" width="114" height="4" fill="#ff2a85" shape-rendering="crispEdges"/>',
-            render_pixel_sprite(CYBER_CAT_SPRITE, 751, 86, 5, cat_palette),
-            # Floating pixel bits around mascot
-            '<rect class="anim" x="716" y="88" width="6" height="6" fill="#00f5d4" shape-rendering="crispEdges">'
-            '<animate attributeName="y" values="88;78;88" dur="2.8s" repeatCount="indefinite"/></rect>',
-            '<rect class="anim" x="858" y="142" width="6" height="6" fill="#ff2a85" shape-rendering="crispEdges">'
-            '<animate attributeName="y" values="142;152;142" dur="3.1s" repeatCount="indefinite"/></rect>',
-            '<rect class="anim" x="720" y="156" width="5" height="5" fill="#ffe600" shape-rendering="crispEdges">'
-            '<animate attributeName="opacity" values="1;0.2;1" dur="2.0s" repeatCount="indefinite"/></rect>',
-            mono_text(791, 194, "AVATAR // CYBER_03", 9, "#8a97ba", weight=700, anchor="middle", spacing="1"),
-            f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="url(#hscan)"/>',
+            "<style>@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>",
+            '<g clip-path="url(#hclip)">',
+            f'<rect width="{w}" height="{h}" fill="{t["surface"]}"/>',
+            f'<rect width="{w}" height="{h}" fill="url(#hdot)"/>',
+            f'<rect width="{w}" height="{h}" fill="url(#hglow1)"/>',
+            f'<rect width="{w}" height="{h}" fill="url(#hglow2)"/>',
+            f'<rect x="0" y="0" width="{w}" height="1.5" fill="url(#topedge)"/>',
+            # Left column: Status kicker + Name + 2-line editorial summary + Pills
+            f'<circle class="pulse" cx="36" cy="34" r="3.2" fill="{t["emerald"]}">'
+            '<animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/></circle>',
+            mono_text(47, 37.5, "GUANGZHOU · BUILDING IN PUBLIC", 10.2, t["muted"], weight=600, spacing="1.2"),
+            sans_text(31, 84, "MIA_Ether", 40, t["fg"], weight=750, spacing="-1.2"),
+            sans_text(32, 113, "Building open-source experiments across AI Agents,", 14, t["secondary"], weight=400),
+            sans_text(32, 134, "x402 payment protocols, MCP tooling & onchain EVM apps.", 14, t["secondary"], weight=400),
+            *pill_svgs,
+            # Right column: Sleek builder.config.ts inset card
+            f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="{t["inset"]}" stroke="{t["border"]}" stroke-width="1"/>',
+            f'<path d="M{cx} {cy + 30}H{cx + cw}" stroke="{t["border_soft"]}" stroke-width="1"/>',
+            f'<circle cx="{cx + 15}" cy="{cy + 15}" r="3" fill="{t["border"]}"/>',
+            f'<circle cx="{cx + 26}" cy="{cy + 15}" r="3" fill="{t["border"]}"/>',
+            f'<circle cx="{cx + 37}" cy="{cy + 15}" r="3" fill="{t["border"]}"/>',
+            mono_text(cx + 50, cy + 18.5, "builder.config.ts", 10.2, t["secondary"], weight=500),
+            mono_text(cx + cw - 14, cy + 18.5, "UTC+8", 9.8, t["muted"], weight=500, anchor="end"),
+            *code_svgs,
             "</g>",
-            pixel_brackets(w, h, "#00f5d4", span=14, thickness=2, inset=4),
+            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1"/>',
             "</svg>",
             "",
         ]
     )
 
 
-def build_nav_button(label: str, accent_key: str, mode: str) -> str:
-    w, h = 186, 34
+def build_project_card(card: ProjectCard, mode: str, side: str) -> str:
+    """Render a 480x142 SVG with a 6px transparent inner gutter so 50%+50% rows align flush 0..100%."""
+    outer_w, h = 480, 142
+    card_w = 474
+    ox = 0 if side == "left" else 6
     t = THEMES[mode]
-    accent = t[accent_key]
-    pts = chamfer_points(1, 1, w - 2, h - 2, cut=6)
-    return "\n".join(
-        [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">',
-            f'<polygon points="{pts}" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>',
-            f'<rect x="7" y="7" width="4" height="{h - 14}" fill="{accent}" shape-rendering="crispEdges"/>',
-            f'<rect x="{w - 13}" y="7" width="5" height="5" fill="{accent}" shape-rendering="crispEdges"/>',
-            mono_text(22, 21, label, 11, t["fg"], weight=700, spacing="0.8"),
-            mono_text(w - 14, 22, "↗", 12, accent, weight=700, anchor="end"),
-            "</svg>",
-            "",
-        ]
-    )
-
-
-def build_project_card(card: ProjectCard, mode: str) -> str:
-    w, h = 420, 154
-    t = THEMES[mode]
-    accent = t[card.accent_key]
-    pts = chamfer_points(1, 1, w - 2, h - 2, cut=9)
-    sprite_palette = {"A": accent, "B": t["fg"] if mode == "dark" else t["border"]}
-
-    tag_svgs: list[str] = []
-    tx = 16
-    for tag in card.tags:
-        tw = len(tag) * 7 + 14
-        tag_svgs.append(
-            f'<rect x="{tx}" y="118" width="{tw}" height="20" fill="{t["surface"]}" stroke="{t["line"]}" shape-rendering="crispEdges"/>'
-            + mono_text(tx + tw / 2, 132, tag, 9, accent, weight=700, anchor="middle", spacing="0.6")
-        )
-        tx += tw + 7
+    lang_color = t[card.lang_color_key]
+    badge_w = round(len(card.badge) * 6.8 + 18)
+    badge_x = ox + card_w - 22 - badge_w
+    badge_bg = t["elevated"]
+    badge_fg = t["emerald"] if card.badge_live else t["muted"]
+    badge_stroke = t["emerald"] if card.badge_live else t["border"]
+    badge_stroke_op = "0.5" if card.badge_live else "1"
 
     return "\n".join(
         [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{h}" viewBox="0 0 {outer_w} {h}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{escape(card.title)}</title>',
             f'<desc id="desc">{escape(card.line1 + " " + card.line2)}</desc>',
             "<defs>",
-            grid_pattern("pgrid", t["line"], t["grid_opacity"], step=16),
-            scanline_pattern("pscan", t["scanline"], t["scan_opacity"]),
-            f'<clipPath id="pclip"><polygon points="{pts}"/></clipPath>',
+            f'<linearGradient id="accentbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{lang_color}" stop-opacity="0.8"/><stop offset="1" stop-color="{lang_color}" stop-opacity="0"/></linearGradient>',
+            f'<clipPath id="cclip"><rect x="{ox + 0.5:g}" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="12"/></clipPath>',
             "</defs>",
-            f'<polygon points="{pts}" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1.5"/>',
-            '<g clip-path="url(#pclip)">',
-            f'<rect width="{w}" height="{h}" fill="url(#pgrid)"/>',
-            f'<rect width="{w}" height="26" fill="{t["surface"]}"/>',
-            f'<path d="M0 26H{w}" stroke="{t["line"]}" shape-rendering="crispEdges"/>',
-            f'<rect x="0" y="0" width="4" height="{h}" fill="{accent}" shape-rendering="crispEdges"/>',
-            f'<rect x="14" y="9" width="8" height="8" fill="{accent}" shape-rendering="crispEdges"/>',
-            mono_text(28, 17, f"{card.slot} // {card.date_lang}", 10, t["muted"], weight=700, spacing="0.8"),
-            mono_text(w - 14, 17, card.cta, 10, accent, weight=700, anchor="end", spacing="0.8"),
-            mono_text(16, 52, card.title, 15, t["fg"], weight=700, spacing="0.2"),
-            render_pixel_sprite(PROJECT_SPRITES[card.sprite], w - 46, 36, 3, sprite_palette),
-            sans_text(16, 77, card.line1, 12, t["muted"], weight=500),
-            sans_text(16, 97, card.line2, 12, t["muted"], weight=500),
-            *tag_svgs,
-            f'<rect width="{w}" height="{h}" fill="url(#pscan)"/>',
+            '<g clip-path="url(#cclip)">',
+            f'<rect x="{ox}" y="0" width="{card_w}" height="{h}" fill="{t["surface"]}"/>',
+            f'<rect x="{ox + 22}" y="0" width="112" height="2" rx="1" fill="url(#accentbar)"/>',
+            f'<g transform="translate({ox + 22}, 22)" fill="none" stroke="{lang_color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[card.icon]}</g>',
+            sans_text(ox + 46, 34.5, card.title, 15, t["fg"], weight=650, spacing="-0.2"),
+            f'<rect x="{badge_x}" y="20" width="{badge_w}" height="20" rx="6" fill="{badge_bg}" stroke="{badge_stroke}" stroke-opacity="{badge_stroke_op}" stroke-width="1"/>',
+            mono_text(badge_x + badge_w / 2, 33.5, card.badge, 9.8, badge_fg, weight=600, anchor="middle", spacing="0.4"),
+            sans_text(ox + 22, 64, card.line1, 13, t["secondary"], weight=400),
+            sans_text(ox + 22, 83, card.line2, 13, t["secondary"], weight=400),
+            f'<path d="M{ox + 22} 104H{ox + card_w - 22}" stroke="{t["border_soft"]}" stroke-width="1"/>',
+            f'<circle cx="{ox + 26}" cy="121" r="3.8" fill="{lang_color}"/>',
+            sans_text(ox + 37, 124.5, card.language, 11.8, t["secondary"], weight=500),
+            mono_text(ox + card_w - 38, 124.5, card.tags, 10.5, t["muted"], weight=500, anchor="end"),
+            sans_text(ox + card_w - 22, 124.5, "↗", 12.5, t["muted"], weight=500, anchor="end"),
             "</g>",
-            pixel_brackets(w, h, accent, span=9, thickness=2, inset=4),
+            f'<rect x="{ox + 0.5:g}" y="0.5" width="{card_w - 1}" height="{h - 1}" rx="12" fill="none" stroke="{t["border"]}" stroke-width="1"/>',
             "</svg>",
             "",
         ]
     )
 
 
-def build_stack_matrix(mode: str) -> str:
-    w, h = 860, 192
+def build_stack_bento(mode: str) -> str:
+    w, h = 960, 130
     t = THEMES[mode]
-    pts = chamfer_points(1, 1, w - 2, h - 2, cut=10)
+    col_w = 304
+    gap = 12
+    start_x = 12
     cols: list[str] = []
-    col_w = 266
+
     for idx, (heading, accent_key, items) in enumerate(STACK_COLUMNS):
         accent = t[accent_key]
-        cx = 16 + idx * (col_w + 15)
-        cy = 38
-        ch = 140
+        cx = start_x + idx * (col_w + gap)
+        cy = 12
+        ch = h - 24
         cols.extend(
             [
-                f'<rect x="{cx}" y="{cy}" width="{col_w}" height="{ch}" fill="{t["panel"]}" stroke="{t["line"]}" shape-rendering="crispEdges"/>',
-                f'<rect x="{cx}" y="{cy}" width="{col_w}" height="3" fill="{accent}" shape-rendering="crispEdges"/>',
-                mono_text(cx + 12, cy + 21, heading, 10, accent, weight=700, spacing="0.8"),
-                f'<path d="M{cx + 12} {cy + 29}H{cx + col_w - 12}" stroke="{t["line"]}" shape-rendering="crispEdges"/>',
+                f'<rect x="{cx}" y="{cy}" width="{col_w}" height="{ch}" rx="10" fill="{t["elevated"]}" stroke="{t["border_soft"]}" stroke-width="1"/>',
+                f'<circle cx="{cx + 16}" cy="{cy + 20}" r="3" fill="{accent}"/>',
+                mono_text(cx + 26, cy + 23.5, heading, 10, t["muted"], weight=600, spacing="0.8"),
             ]
         )
-        for row_idx, (skill_name, level) in enumerate(items):
-            ry = cy + 48 + row_idx * 20
-            cols.append(mono_text(cx + 12, ry, skill_name, 11, t["fg"], weight=600))
-            for block in range(5):
-                bx = cx + col_w - 58 + block * 9
-                by = ry - 9
-                bfill = accent if block < level else t["line"]
-                cols.append(
-                    f'<rect x="{bx}" y="{by}" width="6" height="9" fill="{bfill}" shape-rendering="crispEdges"/>'
-                )
+        px = cx + 14
+        py = cy + 38
+        max_x = cx + col_w - 14
+        for item in items:
+            pw = round(len(item) * 6.2 + 18)
+            if px + pw > max_x:
+                px = cx + 14
+                py += 30
+            cols.append(
+                f'<rect x="{px}" y="{py}" width="{pw}" height="24" rx="6" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>'
+                + sans_text(px + pw / 2, py + 15.8, item, 11, t["fg"], weight=500, anchor="middle")
+            )
+            px += pw + 7
 
     return "\n".join(
         [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">',
-            '<title id="title">MIA_ETHER Tech Stack Loadout</title>',
-            '<desc id="desc">Cyberpunk pixel tech stack matrix covering languages, AI/Web3 protocols, and runtime infrastructure.</desc>',
-            "<defs>",
-            grid_pattern("sgrid", t["line"], t["grid_opacity"], step=18),
-            scanline_pattern("sscan", t["scanline"], t["scan_opacity"]),
-            f'<clipPath id="sclip"><polygon points="{pts}"/></clipPath>',
-            "</defs>",
-            f'<polygon points="{pts}" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.5"/>',
-            '<g clip-path="url(#sclip)">',
-            f'<rect width="{w}" height="{h}" fill="url(#sgrid)"/>',
-            f'<rect width="{w}" height="28" fill="{t["panel"]}"/>',
-            f'<path d="M0 28H{w}" stroke="{t["line"]}" shape-rendering="crispEdges"/>',
-            f'<rect x="14" y="10" width="8" height="8" fill="{t["cyan"]}" shape-rendering="crispEdges"/>',
-            mono_text(28, 18, "LOADOUT.SYS // TECH_STACK_&_PROTOCOLS", 11, t["fg"], weight=700, spacing="0.8"),
-            mono_text(w - 16, 18, "MODULES: 15 ACTIVE", 10, t["muted"], weight=600, anchor="end", spacing="0.6"),
+            '<title id="title">MIA_Ether — Stack &amp; Focus</title>',
+            '<desc id="desc">Languages, AI and Web3 protocols, and web infrastructure used by MIA_Ether.</desc>',
+            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>',
             *cols,
-            f'<rect width="{w}" height="{h}" fill="url(#sscan)"/>',
-            "</g>",
-            pixel_brackets(w, h, t["cyan"], span=10, thickness=2, inset=4),
             "</svg>",
             "",
         ]
@@ -534,12 +355,11 @@ def write_svg(path: Path, content: str) -> None:
 def main() -> int:
     for mode in ("dark", "light"):
         write_svg(ASSETS_DIR / f"hero-{mode}.svg", build_hero(mode))
-        write_svg(ASSETS_DIR / "ui" / f"stack-{mode}.svg", build_stack_matrix(mode))
-        for slug, label, accent_key in NAV_ITEMS:
-            write_svg(ASSETS_DIR / "ui" / f"{slug}-{mode}.svg", build_nav_button(label, accent_key, mode))
-        for card in PROJECTS:
-            write_svg(ASSETS_DIR / "projects" / f"{card.slug}-{mode}.svg", build_project_card(card, mode))
-    print("Rendered hero, nav buttons, 6 project cartridges, and tech stack matrix (dark + light).")
+        write_svg(ASSETS_DIR / "ui" / f"stack-{mode}.svg", build_stack_bento(mode))
+        for idx, card in enumerate(PROJECTS):
+            side = "left" if idx % 2 == 0 else "right"
+            write_svg(ASSETS_DIR / "projects" / f"{card.slug}-{mode}.svg", build_project_card(card, mode, side))
+    print("Rendered GitHub-native Bento hero, stack bento, and 6 flush project cards (dark + light).")
     return 0
 
 

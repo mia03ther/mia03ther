@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cyberpunk Pixel light/dark profile cards from public GitHub REST data.
+"""Generate GitHub-native Bento light/dark profile cards from public GitHub REST data.
 
 Usage: python scripts/update_profile.py [--login mia03ther] [--output-dir assets/generated]
 Optional GITHUB_TOKEN / GH_TOKEN raises the API rate limit. DASHBOARD_TIMESTAMP
@@ -25,25 +25,19 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from cyber_theme import (
-    THEMES,
-    chamfer_points,
-    grid_pattern,
-    mono_text,
-    pixel_brackets,
-    scanline_pattern,
-)
+from profile_theme import THEMES, mono_text, sans_text
 
 API = "https://api.github.com"
 TIMEOUT = 30
 PAGE_SIZE = 100
 MAX_REPO_PAGES = 100
 
-CARD_W = 420
-CARD_H = 216
+OUTER_W = 480
+CARD_W = 474
+CARD_H = 204
 
-DARK_LANGUAGE_COLORS = ["#00f5d4", "#ff2a85", "#ffe600", "#b565ff", "#38bdf8", "#8a97ba"]
-LIGHT_LANGUAGE_COLORS = ["#0087a8", "#d61a6c", "#b87400", "#7c3aed", "#0277bd", "#64748b"]
+DARK_LANGUAGE_COLORS = ["#a5b4fc", "#7dd3fc", "#3fb950", "#f472b6", "#d29922", "#7d8590"]
+LIGHT_LANGUAGE_COLORS = ["#4f46e5", "#0969da", "#1a7f37", "#bf3989", "#bf8700", "#8c959f"]
 
 
 def integer(value: object, label: str) -> int:
@@ -126,43 +120,39 @@ def language_rows(totals: Counter) -> list[tuple[str, int]]:
     return rows
 
 
-def hud_document(
+def card_document(
     title: str,
     description: str,
-    header_tag: str,
+    header_label: str,
+    header_icon: str,
     accent: str,
     theme: dict[str, str],
     body: list[str],
     footer_left: str,
     date: str,
+    ox: int,
 ) -> str:
-    outer = chamfer_points(1, 1, CARD_W - 2, CARD_H - 2, cut=10)
     return "\n".join(
         [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-labelledby="title desc">',
-            f"<title id=\"title\">{escape(title)}</title>",
-            f"<desc id=\"desc\">{escape(description)}</desc>",
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{OUTER_W}" height="{CARD_H}" viewBox="0 0 {OUTER_W} {CARD_H}" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{escape(title)}</title>',
+            f'<desc id="desc">{escape(description)}</desc>',
             "<defs>",
-            grid_pattern("grid", theme["line"], theme["grid_opacity"], step=18),
-            scanline_pattern("scan", theme["scanline"], theme["scan_opacity"]),
-            f'<clipPath id="frame"><polygon points="{outer}"/></clipPath>',
+            f'<linearGradient id="hbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{accent}" stop-opacity="0.8"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient>',
+            f'<clipPath id="frame"><rect x="{ox + 0.5:g}" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="12"/></clipPath>',
             "</defs>",
-            f'<polygon points="{outer}" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.5"/>',
             '<g clip-path="url(#frame)">',
-            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#grid)"/>',
-            f'<rect width="{CARD_W}" height="28" fill="{theme["panel"]}"/>',
-            f'<path d="M0 28H{CARD_W}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
-            f'<rect x="14" y="10" width="8" height="8" fill="{accent}" shape-rendering="crispEdges"/>',
-            mono_text(28, 18, header_tag, 11, theme["fg"], weight=700, spacing="0.8"),
-            f'<rect x="352" y="10" width="6" height="6" fill="{theme["green"]}" shape-rendering="crispEdges"/>',
-            mono_text(404, 18, "LIVE", 10, theme["green"], weight=700, anchor="end", spacing="1"),
+            f'<rect x="{ox}" y="0" width="{CARD_W}" height="{CARD_H}" fill="{theme["surface"]}"/>',
+            f'<rect x="{ox + 20}" y="0" width="108" height="2" rx="1" fill="url(#hbar)"/>',
+            f'<g transform="translate({ox + 20}, 17)" fill="none" stroke="{accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{header_icon}</g>',
+            sans_text(ox + 42, 29, header_label, 12.5, theme["fg"], weight=600, spacing="-0.1"),
+            f'<circle cx="{ox + CARD_W - 94}" cy="24.5" r="2.6" fill="{theme["emerald"]}"/>',
+            mono_text(ox + CARD_W - 20, 28.5, f"{date}", 10, theme["muted"], weight=500, anchor="end"),
             *body,
-            f'<path d="M16 184H{CARD_W - 16}" stroke="{theme["line"]}" stroke-dasharray="3 3" shape-rendering="crispEdges"/>',
-            mono_text(18, 202, footer_left, 10, theme["muted"], weight=500),
-            mono_text(CARD_W - 18, 202, f"SYNC {date}", 10, theme["muted"], weight=600, anchor="end"),
-            f'<rect width="{CARD_W}" height="{CARD_H}" fill="url(#scan)"/>',
+            f'<path d="M{ox + 20} 174H{ox + CARD_W - 20}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
+            mono_text(ox + 20, 191, footer_left, 10, theme["muted"], weight=500),
             "</g>",
-            pixel_brackets(CARD_W, CARD_H, accent, span=10, thickness=2, inset=4),
+            f'<rect x="{ox + 0.5:g}" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="12" fill="none" stroke="{theme["border"]}" stroke-width="1"/>',
             "</svg>",
             "",
         ]
@@ -170,38 +160,41 @@ def hud_document(
 
 
 def build_stats(login: str, user: dict, repos: list[dict], date: str, theme: dict[str, str]) -> str:
+    ox = 0
     source = [repo for repo in repos if not repo["fork"]]
     metrics = [
-        ("PUBLIC REPOS", integer(user.get("public_repos"), "public repositories"), "includes forks", theme["cyan"]),
-        ("SOURCE STARS", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos", theme["yellow"]),
-        ("FOLLOWERS", integer(user.get("followers"), "followers"), "GitHub followers", theme["magenta"]),
-        ("SOURCE REPOS", len(source), "owned nonfork repos", theme["violet"]),
+        ("Public Repos", integer(user.get("public_repos"), "public repositories"), "includes forks", theme["accent"]),
+        ("Source Stars", sum(repo["stargazers_count"] for repo in source), "owned nonfork repos", theme["amber"]),
+        ("Followers", integer(user.get("followers"), "followers"), "GitHub followers", theme["cyan"]),
+        ("Source Repos", len(source), "owned nonfork repos", theme["emerald"]),
     ]
     body: list[str] = []
-    panel_w, panel_h = 186, 64
+    panel_w, panel_h = 211, 56
     for idx, (label_text, value, _, accent) in enumerate(metrics):
         col, row = idx % 2, idx // 2
-        px = 18 + col * (panel_w + 12)
-        py = 40 + row * (panel_h + 10)
+        px = ox + 20 + col * (panel_w + 12)
+        py = 44 + row * (panel_h + 10)
         body.extend(
             [
-                f'<rect x="{px}" y="{py}" width="{panel_w}" height="{panel_h}" fill="{theme["panel"]}" stroke="{theme["line"]}" stroke-width="1" shape-rendering="crispEdges"/>',
-                f'<rect x="{px}" y="{py}" width="4" height="{panel_h}" fill="{accent}" shape-rendering="crispEdges"/>',
-                f'<rect x="{px + panel_w - 8}" y="{py + 4}" width="4" height="4" fill="{accent}" shape-rendering="crispEdges"/>',
-                mono_text(px + 14, py + 21, label_text, 10, theme["muted"], weight=700, spacing="0.8"),
-                mono_text(px + 14, py + 50, f"{value:,}", 24, accent, weight=700),
+                f'<rect x="{px}" y="{py}" width="{panel_w}" height="{panel_h}" rx="8" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
+                f'<circle cx="{px + panel_w - 14}" cy="{py + 14}" r="2.75" fill="{accent}"/>',
+                sans_text(px + 14, py + 20, label_text, 11, theme["muted"], weight=500),
+                mono_text(px + 14, py + 44, f"{value:,}", 20, theme["fg"], weight=700, spacing="-0.4"),
             ]
         )
+    icon = '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" transform="scale(0.625)"/>'
     description = "; ".join(f"{name}: {val} ({note})" for name, val, note, _ in metrics)
-    return hud_document(
+    return card_document(
         title=f"GitHub statistics for {login}",
         description=description,
-        header_tag="SYS.TELEMETRY // GITHUB_STATS",
-        accent=theme["cyan"],
+        header_label="GitHub Overview",
+        header_icon=icon,
+        accent=theme["accent"],
         theme=theme,
         body=body,
-        footer_left="PUBLIC INCL. FORKS · SOURCE = NONFORKS",
+        footer_left="Public incl. forks · Source = owned non-forks",
         date=date,
+        ox=ox,
     )
 
 
@@ -214,63 +207,64 @@ def build_metrics(
     theme: dict[str, str],
     dark: bool,
 ) -> str:
+    ox = 6
     rows = language_rows(totals)
     total = sum(totals.values())
     colors = DARK_LANGUAGE_COLORS if dark else LIGHT_LANGUAGE_COLORS
-    bar_x, bar_y, bar_w, bar_h = 18, 42, CARD_W - 36, 16
-    body = [
-        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="{theme["panel"]}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
-    ]
+    bar_x, bar_y, bar_w, bar_h = ox + 20, 46, CARD_W - 40, 8
+    body: list[str] = []
     if total:
-        inner_x, inner_y, inner_w, inner_h = bar_x + 2, bar_y + 2, bar_w - 4, bar_h - 4
         body.extend(
             [
-                f'<defs><clipPath id="langbar"><rect x="{inner_x}" y="{inner_y}" width="{inner_w}" height="{inner_h}"/></clipPath></defs>',
+                f'<defs><clipPath id="langbar"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/></clipPath></defs>',
+                f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{theme["elevated"]}"/>',
                 '<g clip-path="url(#langbar)">',
             ]
         )
-        cx = float(inner_x)
+        cx = float(bar_x)
         for index, (_, amount) in enumerate(rows):
-            seg_w = amount / total * inner_w
+            seg_w = amount / total * bar_w
             body.append(
-                f'<rect x="{cx:.4f}" y="{inner_y}" width="{seg_w:.4f}" height="{inner_h}" fill="{colors[index]}" shape-rendering="crispEdges"/>'
+                f'<rect x="{cx:.4f}" y="{bar_y}" width="{seg_w:.4f}" height="{bar_h}" fill="{colors[index]}"/>'
             )
+            if index > 0:
+                body.append(
+                    f'<rect x="{cx - 0.75:.4f}" y="{bar_y}" width="1.5" height="{bar_h}" fill="{theme["surface"]}"/>'
+                )
             cx += seg_w
-        # Pixel tick dividers over the bar for an 8-bit segmented telemetry look.
-        for tick in range(inner_x + 12, inner_x + inner_w, 12):
-            body.append(
-                f'<rect x="{tick}" y="{inner_y}" width="2" height="{inner_h}" fill="{theme["surface"]}" fill-opacity="0.7" shape-rendering="crispEdges"/>'
-            )
         body.append("</g>")
         for index, (name, amount) in enumerate(rows):
             col, row = index % 2, index // 2
-            lx = 18 + col * 198
-            ly = 82 + row * 32
+            lx = ox + 20 + col * 223
+            ly = 74 + row * 30
             body.extend(
                 [
-                    f'<rect x="{lx}" y="{ly}" width="186" height="24" fill="{theme["panel"]}" stroke="{theme["line"]}" shape-rendering="crispEdges"/>',
-                    f'<rect x="{lx + 6}" y="{ly + 7}" width="10" height="10" fill="{colors[index]}" shape-rendering="crispEdges"/>',
-                    mono_text(lx + 22, ly + 16, name, 11, theme["fg"], weight=600),
-                    mono_text(lx + 178, ly + 16, f"{amount / total:.1%}", 11, colors[index], weight=700, anchor="end"),
+                    f'<rect x="{lx}" y="{ly}" width="211" height="24" rx="6" fill="{theme["elevated"]}" stroke="{theme["border_soft"]}" stroke-width="1"/>',
+                    f'<circle cx="{lx + 12}" cy="{ly + 12}" r="3.5" fill="{colors[index]}"/>',
+                    sans_text(lx + 23, ly + 15.8, name, 11.5, theme["fg"], weight=500),
+                    mono_text(lx + 199, ly + 15.8, f"{amount / total:.1%}", 11, theme["secondary"], weight=600, anchor="end"),
                 ]
             )
     else:
-        body.append(mono_text(18, 96, "NO LANGUAGE BYTES REPORTED.", 12, theme["muted"]))
+        body.append(sans_text(ox + 20, 84, "No language bytes reported.", 12, theme["muted"]))
 
+    icon = '<polyline points="16 18 22 12 16 6" transform="scale(0.625)"/><polyline points="8 6 2 12 8 18" transform="scale(0.625)"/>'
     description = (
         f"Language byte share across {analyzed} public owned nonfork repositories "
         f"({with_languages} with language data); profile repository excluded. "
         + ("; ".join(f"{name}: {amount / total:.1%}" for name, amount in rows) if total else "No language bytes reported.")
     )
-    return hud_document(
+    return card_document(
         title=f"Repository languages for {login}",
         description=description,
-        header_tag="CODE.DNA // LANGUAGE_BYTES",
-        accent=theme["magenta"],
+        header_label="Language Breakdown",
+        header_icon=icon,
+        accent=theme["cyan"],
         theme=theme,
         body=body,
-        footer_left=f"{analyzed} SOURCE REPOS · PROFILE EXCLUDED",
+        footer_left=f"{analyzed} source repos analyzed · profile repo excluded",
         date=date,
+        ox=ox,
     )
 
 
