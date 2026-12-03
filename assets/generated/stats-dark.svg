@@ -37,7 +37,7 @@
 <text x="257" y="156" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="700" fill="#f0f5ff" text-anchor="start">27</text>
 <path d="M18 176H456" stroke="#242d42" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
 <text x="18" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#7b88a8" text-anchor="start">PUBLIC INCL. FORKS · SOURCE = NONFORKS</text>
-<text x="456" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#7b88a8" text-anchor="end">SYNC 2026-12-01</text>
+<text x="456" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#7b88a8" text-anchor="end">SYNC 2026-12-03</text>
 <rect x="1" y="1" width="472" height="206" fill="url(#scan)"/>
 </g>
 <path d="M1,11V1H11 M463,1H473V11 M1,197V207H11 M463,207H473V197" fill="none" stroke="#00e5ff" stroke-width="2" shape-rendering="crispEdges"/>
