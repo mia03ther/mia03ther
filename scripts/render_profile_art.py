@@ -143,7 +143,7 @@ PROJECTS: tuple[ProjectCard, ...] = (
         slug="dafeiyu-wechat",
         slot="PRJ_02",
         title="dafeiyu-wechat",
-        badge="★ 1",
+        badge="★ 3",
         badge_live=False,
         line1="AstrBot + custom WeChat bridge AI companion with",
         line2="vision parsing, memory & scheduled daily posters.",
@@ -203,6 +203,19 @@ PROJECTS: tuple[ProjectCard, ...] = (
         accent_key="blue",
         tags="AI JUDGE · MCP",
         sprite="shield",
+    ),
+    ProjectCard(
+        slug="pc-build-config-generator",
+        slot="PRJ_07",
+        title="pc-build-config-generator",
+        badge="★ 3",
+        badge_live=False,
+        line1="One-click PC picker for college freshmen: major +",
+        line2="budget in, laptop or desktop plan out. No guesswork.",
+        language="Python",
+        accent_key="yellow",
+        tags="CLI · EDUCATION",
+        sprite="cpu",
     ),
 )
 
@@ -468,7 +481,7 @@ def main() -> int:
         for idx, card in enumerate(PROJECTS):
             side = "left" if idx % 2 == 0 else "right"
             write_svg(ASSETS_DIR / "projects" / f"{card.slug}-{mode}.svg", build_project_card(card, mode, side))
-    print("Rendered flush Cyberpunk Pixel Bento hero, stack bento, and 6 project cartridges (dark + light).")
+    print(f"Rendered flush Cyberpunk Pixel Bento hero, stack bento, and {len(PROJECTS)} project cartridges (dark + light).")
     return 0
 
 

@@ -31,6 +31,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/mia03ther/pc-build-config-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/pc-build-config-generator-dark.svg"><img src="./assets/projects/pc-build-config-generator-light.svg" alt="pc-build-config-generator — One-click PC picker for college freshmen" width="50%"></picture></a>
+</p>
+
+<p align="center">
   <sub>
     Live deployments:
     <a href="https://mia03ther.github.io/monad-garage/garage.html">GENESIS GARAGE</a> ·
