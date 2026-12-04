@@ -18,12 +18,12 @@
 <rect x="24" y="42" width="438" height="14" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <defs><clipPath id="langbar"><rect x="26" y="44" width="434" height="10"/></clipPath></defs>
 <g clip-path="url(#langbar)">
-<rect x="26.0000" y="44" width="174.1715" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
-<rect x="200.1715" y="44" width="138.4733" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
-<rect x="338.6449" y="44" width="76.5669" height="10" fill="#b45309" shape-rendering="crispEdges"/>
-<rect x="415.2118" y="44" width="21.2645" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
-<rect x="436.4763" y="44" width="9.1541" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
-<rect x="445.6304" y="44" width="14.3696" height="10" fill="#64748b" shape-rendering="crispEdges"/>
+<rect x="26.0000" y="44" width="174.1614" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
+<rect x="200.1614" y="44" width="138.4713" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
+<rect x="338.6327" y="44" width="76.5816" height="10" fill="#b45309" shape-rendering="crispEdges"/>
+<rect x="415.2144" y="44" width="21.2633" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
+<rect x="436.4777" y="44" width="9.1535" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
+<rect x="445.6312" y="44" width="14.3688" height="10" fill="#64748b" shape-rendering="crispEdges"/>
 <rect x="40" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="54" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="68" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
