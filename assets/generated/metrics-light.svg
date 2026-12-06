@@ -18,12 +18,12 @@
 <rect x="24" y="42" width="438" height="14" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <defs><clipPath id="langbar"><rect x="26" y="44" width="434" height="10"/></clipPath></defs>
 <g clip-path="url(#langbar)">
-<rect x="26.0000" y="44" width="173.9280" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
-<rect x="199.9280" y="44" width="138.4691" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
-<rect x="338.3971" y="44" width="76.7779" height="10" fill="#b45309" shape-rendering="crispEdges"/>
-<rect x="415.1750" y="44" width="21.2348" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
-<rect x="436.4098" y="44" width="9.1441" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
-<rect x="445.5539" y="44" width="14.4461" height="10" fill="#64748b" shape-rendering="crispEdges"/>
+<rect x="26.0000" y="44" width="173.9234" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
+<rect x="199.9234" y="44" width="138.4770" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
+<rect x="338.4004" y="44" width="76.7759" height="10" fill="#b45309" shape-rendering="crispEdges"/>
+<rect x="415.1762" y="44" width="21.2342" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
+<rect x="436.4105" y="44" width="9.1439" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
+<rect x="445.5543" y="44" width="14.4457" height="10" fill="#64748b" shape-rendering="crispEdges"/>
 <rect x="40" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="54" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="68" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
@@ -81,7 +81,7 @@
 <text x="453" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b" text-anchor="end">3.3%</text>
 <path d="M24 176H462" stroke="#cbd5e1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
 <text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">27 SOURCE REPOS · PROFILE EXCLUDED</text>
-<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-05</text>
+<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-06</text>
 <rect x="7" y="1" width="472" height="206" fill="url(#scan)"/>
 </g>
 <path d="M7,11V1H17 M469,1H479V11 M7,197V207H17 M469,207H479V197" fill="none" stroke="#c81e6e" stroke-width="2" shape-rendering="crispEdges"/>
