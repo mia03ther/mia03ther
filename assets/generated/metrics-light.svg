@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="208" viewBox="0 0 480 208" role="img" aria-labelledby="title desc">
 <title id="title">Repository languages for mia03ther</title>
-<desc id="desc">Language byte share across 30 public owned nonfork repositories (26 with language data); profile repository excluded. JavaScript: 39.4%; Python: 31.8%; TypeScript: 18.7%; Vue: 4.8%; HTML: 2.1%; Other: 3.3%</desc>
+<desc id="desc">Language byte share across 29 public owned nonfork repositories (26 with language data); profile repository excluded. JavaScript: 39.7%; Python: 32.4%; TypeScript: 17.6%; Vue: 4.9%; HTML: 2.1%; Other: 3.3%</desc>
 <defs>
 <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-opacity="0.35"/></pattern>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#0f172a" fill-opacity="0.025"/></pattern>
@@ -18,12 +18,12 @@
 <rect x="24" y="42" width="438" height="14" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <defs><clipPath id="langbar"><rect x="26" y="44" width="434" height="10"/></clipPath></defs>
 <g clip-path="url(#langbar)">
-<rect x="26.0000" y="44" width="171.0040" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
-<rect x="197.0040" y="44" width="137.8077" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
-<rect x="334.8118" y="44" width="81.0371" height="10" fill="#b45309" shape-rendering="crispEdges"/>
-<rect x="415.8488" y="44" width="20.7804" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
-<rect x="436.6292" y="44" width="8.9514" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
-<rect x="445.5805" y="44" width="14.4195" height="10" fill="#64748b" shape-rendering="crispEdges"/>
+<rect x="26.0000" y="44" width="172.4775" height="10" fill="#0077a3" shape-rendering="crispEdges"/>
+<rect x="198.4775" y="44" width="140.6675" height="10" fill="#c81e6e" shape-rendering="crispEdges"/>
+<rect x="339.1450" y="44" width="76.2584" height="10" fill="#b45309" shape-rendering="crispEdges"/>
+<rect x="415.4034" y="44" width="21.0911" height="10" fill="#6d28d9" shape-rendering="crispEdges"/>
+<rect x="436.4945" y="44" width="9.1834" height="10" fill="#0369a1" shape-rendering="crispEdges"/>
+<rect x="445.6780" y="44" width="14.3220" height="10" fill="#64748b" shape-rendering="crispEdges"/>
 <rect x="40" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="54" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
 <rect x="68" y="44" width="2" height="10" fill="#f7f9fe" fill-opacity="0.72" shape-rendering="crispEdges"/>
@@ -58,19 +58,19 @@
 <rect x="24" y="74" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="31" y="81" width="9" height="9" fill="#0077a3" shape-rendering="crispEdges"/>
 <text x="46" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">JavaScript</text>
-<text x="228" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0077a3" text-anchor="end">39.4%</text>
+<text x="228" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0077a3" text-anchor="end">39.7%</text>
 <rect x="249" y="74" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="256" y="81" width="9" height="9" fill="#c81e6e" shape-rendering="crispEdges"/>
 <text x="271" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Python</text>
-<text x="453" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#c81e6e" text-anchor="end">31.8%</text>
+<text x="453" y="89.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#c81e6e" text-anchor="end">32.4%</text>
 <rect x="24" y="104" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="31" y="111" width="9" height="9" fill="#b45309" shape-rendering="crispEdges"/>
 <text x="46" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">TypeScript</text>
-<text x="228" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="end">18.7%</text>
+<text x="228" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#b45309" text-anchor="end">17.6%</text>
 <rect x="249" y="104" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="256" y="111" width="9" height="9" fill="#6d28d9" shape-rendering="crispEdges"/>
 <text x="271" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Vue</text>
-<text x="453" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#6d28d9" text-anchor="end">4.8%</text>
+<text x="453" y="119.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#6d28d9" text-anchor="end">4.9%</text>
 <rect x="24" y="134" width="213" height="24" fill="#ffffff" stroke="#cbd5e1" shape-rendering="crispEdges"/>
 <rect x="31" y="141" width="9" height="9" fill="#0369a1" shape-rendering="crispEdges"/>
 <text x="46" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">HTML</text>
@@ -80,8 +80,8 @@
 <text x="271" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f172a" text-anchor="start">Other</text>
 <text x="453" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b" text-anchor="end">3.3%</text>
 <path d="M24 176H462" stroke="#cbd5e1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
-<text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">30 SOURCE REPOS · PROFILE EXCLUDED</text>
-<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-10</text>
+<text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">29 SOURCE REPOS · PROFILE EXCLUDED</text>
+<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-11</text>
 <rect x="7" y="1" width="472" height="206" fill="url(#scan)"/>
 </g>
 <path d="M7,11V1H17 M469,1H479V11 M7,197V207H17 M469,207H479V197" fill="none" stroke="#c81e6e" stroke-width="2" shape-rendering="crispEdges"/>
