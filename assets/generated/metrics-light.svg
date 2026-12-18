@@ -81,7 +81,7 @@
 <text x="453" y="149.5" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#64748b" text-anchor="end">3.3%</text>
 <path d="M24 176H462" stroke="#cbd5e1" stroke-dasharray="3 3" shape-rendering="crispEdges"/>
 <text x="24" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="500" fill="#64748b" text-anchor="start">30 SOURCE REPOS · PROFILE EXCLUDED</text>
-<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-17</text>
+<text x="462" y="194" font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#64748b" text-anchor="end">SYNC 2026-12-18</text>
 <rect x="7" y="1" width="472" height="206" fill="url(#scan)"/>
 </g>
 <path d="M7,11V1H17 M469,1H479V11 M7,197V207H17 M469,207H479V197" fill="none" stroke="#c81e6e" stroke-width="2" shape-rendering="crispEdges"/>
